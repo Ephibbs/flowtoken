@@ -2,12 +2,14 @@
 
 ## 2.0.0
 
+The download is 67 KB gzipped, from 646 KB. With code highlighting it is about 100 KB.
+
 The core is new. Only the part of the message that is still growing renders again, so a long answer stays as fast as a short one.
 
 ### Changed (breaking)
 
 - Code highlighting is a plugin: `import { code } from "flowtoken/code"` and `plugins={[code]}`.
-- HTML from the model is sanitized. `style`, `iframe`, `form` and similar tags, event handlers and `style` attributes are removed. To allow a tag, give it a component in `customComponents`.
+- Only HTML that formats text is shown, such as `<br>`, `<sub>`, `<details>` and tables. Tags like `style`, `iframe` and `form` are removed, and so are the attributes `style`, `class` and event handlers. To allow a tag, give it a component in `customComponents`.
 - The package is ESM only and needs React 18 or later.
 - `sep="diff"` works as `sep="word"`. Whole words animate, and `"word"` is the default.
 - A custom component is no longer put in an animated span. Use `animateText` in the component for that.

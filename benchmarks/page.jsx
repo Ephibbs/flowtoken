@@ -54,3 +54,10 @@ window.realtime = async (name, start, seconds, perSecond) => {
 };
 // Show the message that was just streamed in another way, such as with animations off.
 window.finish = (name, chars) => flushSync(() => window.held.root.render(V[name](doc(chars))));
+window.once = async (name, chars) => { const { el, root } = mount(); flushSync(() => root.render(V[name](doc(chars)))); await new Promise((r) => setTimeout(r, 300)); window.held = { el, root }; };
+// At the pace of a fast model, so only the words of the last moments animate at the same time.
+window.paced = async (name, chars, perSecond) => {
+  const { el, root } = mount(), all = chunks(doc(chars)), t0 = performance.now(); let shown = 0;
+  while (shown < all.length) { await frame(); const n = Math.min(all.length, Math.floor((performance.now() - t0) / 1000 * perSecond)); if (n !== shown) { shown = n; flushSync(() => root.render(V[name](all.slice(0, n).join("")))); } }
+  await new Promise((r) => setTimeout(r, 900)); window.held = { el, root };
+};

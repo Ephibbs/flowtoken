@@ -1,15 +1,12 @@
 "use client";
 import { memo, useEffect, useMemo, useState, type CSSProperties } from "react";
-import ReactMarkdown, { type Components } from "react-markdown";
-import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
-import type { PluggableList } from "unified";
 import { animate, applyCodeStyle } from "./animate.js";
 import { animations, needsBox, toMs, type AnimationName } from "./animations.js";
-import { createSplitter, definitionsFor } from "./blocks.js";
+import { createSplitter, definitionsFor, type Block as BlockData } from "./blocks.js";
 import { complete } from "./complete.js";
 import { animateChildren, customWrapper, Image, Link, Pre, SettingsContext, type CustomComponent, type Settings } from "./elements.js";
-import { closeCustomTags, hasHtml, sanitizeHtml } from "./html.js";
+import { createPipeline, type Pipeline } from "./pipeline.js";
 import type { FlowTokenPlugin } from "./plugin.js";
 
 export interface AnimatedMarkdownProps {
@@ -31,15 +28,12 @@ export interface AnimatedMarkdownProps {
 }
 
 interface Setup {
-  tags: string[];
-  remark: PluggableList;
-  rehype: PluggableList;
-  safeHtml: PluggableList;
-  components: Components;
+  pipeline: Pipeline;
+  tags: Set<string>;
   math: FlowTokenPlugin["math"];
 }
 interface BlockProps {
-  text: string;
+  block: BlockData;
   definitions: string;
   growing: boolean;
   setup: Setup;
@@ -52,7 +46,12 @@ interface BlockProps {
 const NO_COMPONENTS: Record<string, CustomComponent> = {};
 const NO_PLUGINS: FlowTokenPlugin[] = [];
 
-const Block = memo(function Block({ text, definitions, growing, setup, animation, duration, timing, sep }: BlockProps) {
+function sameBlock(a: BlockProps, b: BlockProps) {
+  return a.block.text === b.block.text && (Object.keys(a) as (keyof BlockProps)[]).every((k) => k === "block" || a[k] === b[k]);
+}
+
+const Block = memo(function Block({ block, definitions, growing, setup, animation, duration, timing, sep }: BlockProps) {
+  const { text } = block;
   const [settled, setSettled] = useState(0);
   const [quietText, setQuietText] = useState<string | null>(null);
   const [count] = useState(() => ({ n: 0 }));
@@ -63,20 +62,16 @@ const Block = memo(function Block({ text, definitions, growing, setup, animation
     return () => clearTimeout(timer);
   }, [text, animation, duration, count]);
 
-  const html = hasHtml(text);
-  const rehype = useMemo<PluggableList>(() => [
-    ...(html ? setup.safeHtml : []),
-    ...setup.rehype,
-    ...(animation ? [animate({ sep, settled, count, box: needsBox(animation), customTags: new Set(setup.tags), style: `--ft-animation:${animation} ${duration} ${timing};--ft-duration:${duration};--ft-timing:${timing}` })] : []),
-  ], [html, setup, animation, duration, timing, sep, settled, count]);
-
-  const source = growing && animation ? complete(text, { math: setup.math, quiet: quietText === text }) : text;
-  return (
-    <ReactMarkdown components={setup.components} remarkPlugins={setup.remark} rehypePlugins={rehype}>
-      {definitions ? `${source}\n\n${definitions}` : source}
-    </ReactMarkdown>
-  );
-});
+  const { pipeline } = setup;
+  let source = growing && animation ? complete(text, { math: setup.math, quiet: quietText === text }) : text;
+  if (definitions) source += `\n\n${definitions}`;
+  // The split has parsed this text already, unless something was added to it.
+  const parsed = source === text ? block.tree : undefined;
+  block.tree = undefined;
+  const tree = pipeline.toHast(parsed ?? pipeline.parse(source));
+  if (animation) animate(tree, { sep, settled, count, box: needsBox(animation), customTags: setup.tags, style: `--ft-animation:${animation} ${duration} ${timing};--ft-duration:${duration};--ft-timing:${timing}` });
+  return pipeline.toReact(tree);
+}, sameBlock);
 
 /** Returns the array from before when it holds the same things, so an inline array is not a change. */
 function useSameList<T>(list: T[]): T[] {
@@ -103,15 +98,17 @@ export const AnimatedMarkdown = memo(function AnimatedMarkdown({
   const active = useSameList(plugins);
 
   const setup = useMemo<Setup>(() => ({
-    tags,
-    remark: [remarkGfm, ...active.flatMap((p) => p.remarkPlugins ?? []), closeCustomTags(tags)],
-    rehype: [...active.flatMap((p) => p.rehypePlugins ?? []), ...(codeStyle ? [applyCodeStyle(codeStyle)] : [])],
-    safeHtml: [rehypeRaw, sanitizeHtml(tags)],
-    components: { a: Link, img: Image, pre: Pre, ...Object.fromEntries(tags.map((t) => [t, customWrapper(t)])) } as Components,
+    tags: new Set(tags),
+    pipeline: createPipeline(
+      [remarkGfm, ...active.flatMap((p) => p.remarkPlugins ?? [])],
+      [...active.flatMap((p) => p.rehypePlugins ?? []), ...(codeStyle ? [applyCodeStyle(codeStyle)] : [])],
+      { a: Link, img: Image, pre: Pre, ...Object.fromEntries(tags.map((t) => [t, customWrapper(t)])) },
+      tags,
+    ),
     math: active.find((p) => p.math)?.math,
   }), [tags, active, codeStyle]);
 
-  const split = useMemo(() => createSplitter(setup.remark), [setup]);
+  const split = useMemo(() => createSplitter(setup.pipeline.parse), [setup]);
   const { blocks, whole } = useMemo(() => split(content ?? ""), [split, content]);
 
   const settings = useMemo<Settings>(() => {
@@ -126,7 +123,7 @@ export const AnimatedMarkdown = memo(function AnimatedMarkdown({
   return (
     <SettingsContext.Provider value={settings}>
       {blocks.map((block, i) => block.label ? null : (
-        <Block key={i} text={block.text} definitions={whole ? "" : definitionsFor(block.text, blocks)} growing={i === blocks.length - 1}
+        <Block key={i} block={block} definitions={whole ? "" : definitionsFor(block.text, blocks)} growing={i === blocks.length - 1}
           setup={setup} animation={whole ? null : animation} duration={animationDuration} timing={animationTimingFunction} sep={by} />
       ))}
     </SettingsContext.Provider>

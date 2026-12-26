@@ -39,42 +39,42 @@
   ]
  },
  "flowtoken 2": {
-  "minKB": 401,
-  "gzipKB": 119,
+  "minKB": 207,
+  "gzipKB": 67,
   "top": [
-   "parse5 140",
-   "entities 33",
    "remend 28",
    "micromark-core-commonmark 27",
    "property-information 18",
    "mdast-util-to-markdown 18",
-   "own code 12"
+   "own code 14",
+   "mdast-util-from-markdown 11",
+   "mdast-util-to-hast 11"
   ]
  },
  "flowtoken 2 + code": {
-  "minKB": 495,
-  "gzipKB": 151,
+  "minKB": 306,
+  "gzipKB": 102,
   "top": [
-   "parse5 140",
-   "refractor 89",
-   "entities 33",
+   "refractor 92",
    "remend 28",
    "micromark-core-commonmark 27",
    "property-information 18",
-   "mdast-util-to-markdown 18"
+   "mdast-util-to-markdown 18",
+   "own code 15",
+   "mdast-util-from-markdown 11"
   ]
  },
  "flowtoken 2 + code + math": {
-  "minKB": 775,
-  "gzipKB": 233,
+  "minKB": 586,
+  "gzipKB": 183,
   "top": [
    "katex 268",
-   "parse5 140",
-   "refractor 89",
-   "entities 33",
+   "refractor 92",
    "remend 28",
    "micromark-core-commonmark 27",
-   "property-information 18"
+   "property-information 18",
+   "mdast-util-to-markdown 18",
+   "own code 15"
   ]
  }
 }

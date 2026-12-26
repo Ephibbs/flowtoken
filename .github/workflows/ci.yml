@@ -14,7 +14,7 @@ jobs:
       - run: npm ci
       - if: matrix.react == 18
         run: npm install --no-save react@18 react-dom@18
-      - run: npx playwright install --with-deps chromium-headless-shell
+      - run: npx playwright install --with-deps chromium webkit firefox
       - if: matrix.react == 19
         run: npm run typecheck
       - run: npm run build

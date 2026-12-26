@@ -8,8 +8,8 @@ run("stream.mjs", { CHARS: 8000, RUNS: 1, ONLY: "react-markdown,next-code" });
 const read = (f) => JSON.parse(fs.readFileSync(`${here}/results/${f}`)), size = read("size.json"), { rows } = read("stream-8000.json");
 const late = rows["next-code"].lastMedian / rows["react-markdown"].lastMedian;
 const checks = [
-  [`main import ${size["flowtoken 2"].gzipKB} KB gzipped, at most 130`, size["flowtoken 2"].gzipKB <= 130],
-  [`with code ${size["flowtoken 2 + code"].gzipKB} KB gzipped, at most 165`, size["flowtoken 2 + code"].gzipKB <= 165],
+  [`main import ${size["flowtoken 2"].gzipKB} KB gzipped, at most 75`, size["flowtoken 2"].gzipKB <= 75],
+  [`with code ${size["flowtoken 2 + code"].gzipKB} KB gzipped, at most 110`, size["flowtoken 2 + code"].gzipKB <= 110],
   [`last tokens take ${late.toFixed(2)} of react-markdown's time, at most 0.5`, late <= 0.5],
 ];
 for (const [text, ok] of checks) console.log(ok ? "ok  " : "FAIL", text);

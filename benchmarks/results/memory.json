@@ -1,80 +1,24 @@
 {
  "npm-diff": {
-  "heapMB": 19.6,
+  "heapMB": 17.9,
   "heapMBRuns": [
-   19.7,
-   19.6,
-   19.6
+   17.9,
+   17.8
   ],
-  "processMB": 443,
+  "processMB": 395,
   "processMBRuns": [
-   442,
-   443,
-   451
+   394,
+   395
   ],
-  "domNodes": 41070,
+  "domNodes": 33764,
   "domNodesRuns": [
-   41070,
-   41070,
-   41070
+   33764,
+   33764
   ],
-  "allocatedPerAnswerMB": 4186,
+  "allocatedPerAnswerMB": 1274,
   "allocatedPerAnswerMBRuns": [
-   4186,
-   4155,
-   4222
-  ]
- },
- "streamdown": {
-  "heapMB": 19,
-  "heapMBRuns": [
-   19,
-   19,
-   19
-  ],
-  "processMB": 145,
-  "processMBRuns": [
-   144,
-   145,
-   148
-  ],
-  "domNodes": 18360,
-  "domNodesRuns": [
-   18360,
-   18360,
-   18360
-  ],
-  "allocatedPerAnswerMB": 483,
-  "allocatedPerAnswerMBRuns": [
-   485,
-   483,
-   477
-  ]
- },
- "next-code": {
-  "heapMB": 15.2,
-  "heapMBRuns": [
-   15.2,
-   15.2,
-   15.2
-  ],
-  "processMB": 197,
-  "processMBRuns": [
-   189,
-   199,
-   197
-  ],
-  "domNodes": 13710,
-  "domNodesRuns": [
-   13710,
-   13710,
-   13710
-  ],
-  "allocatedPerAnswerMB": 718,
-  "allocatedPerAnswerMBRuns": [
-   724,
-   718,
-   712
+   1274,
+   1258
   ]
  }
 }

@@ -105,7 +105,7 @@ import { code } from "flowtoken/code";
 <AnimatedMarkdown content={text} plugins={[code]} />
 ```
 
-It knows 36 common languages. For more, use Prism's through refractor:
+It knows 38 common languages, with JSX and TSX. For more, use Prism's through refractor:
 
 ```jsx
 import { refractor } from "flowtoken/code";
@@ -164,7 +164,7 @@ const customComponents = {
 
 ## HTML
 
-Safe HTML in the markdown is shown. Tags and attributes that could restyle the page, run code or collect input are removed. To allow one, such as `iframe`, give it a component and check its `src` there.
+HTML that formats text is shown, such as `<br>`, `<sub>`, `<details>` and tables. All other tags are removed, and so are attributes like `style` and `class`. To allow a tag, such as `iframe`, give it a component and check its `src` there.
 
 ## Moving from 1.x
 

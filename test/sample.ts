@@ -15,3 +15,7 @@ export function randomChunks(text: string, seed: number, max = 7): string[] {
   for (let i = 0; i < text.length;) { seed = (seed * 1103515245 + 12345) % 2147483648; const n = 1 + (seed >> 8) % max; out.push(text.slice(i, i + n)); i += n; }
   return out;
 }
+Object.assign(samples, {
+  tricky: "para\n***\nbold*** or not\n\ntext\n- list\n- list\n\n1\n\n1. a\n\n2\n\n2. b\n\nText\n---\nmore\n===\n\n* a\n\n  b\n\n* * *\n\n+ x\n\n```\nopen\n\n```\n\n\ttabbed\n\n\tcode\n\n<div>\nx\n</div>\n\ny\n<b>z\n\nw</b>\n\n| a |\n| - |\n| b |\nc\n\n[x]\n\n[x]: /u\n'title'\n\nlast",
+  crlf: "# A\r\n\r\npara\r\n\r\n- a\r\n\r\n- b\r\n\r\nend",
+});

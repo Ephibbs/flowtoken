@@ -23,7 +23,7 @@ const clean = (html: string) => { const d = document.createElement("div"); d.inn
   return d.innerHTML.replace(/<!--.*?-->/g, "").replace(/>\s+</g, "><").trim(); };
 
 describe("streaming", () => {
-  for (const [name, text] of Object.entries(samples).filter(([k]) => k !== "html"))
+  for (const [name, text] of Object.entries(samples).filter(([k]) => !["html", "tricky"].includes(k)))
     it(`ends as the same page that react-markdown makes: ${name}`, () => {
       let sofar = "";
       for (const chunk of randomChunks(text, 5, 9)) { sofar += chunk; show(<Markdown content={sofar} />); }
@@ -126,6 +126,12 @@ describe("plugins", () => {
     expect((el.querySelector(".token.keyword") as HTMLElement).style.color).toBe("red");
     show(<Markdown content={"```js\nconst a = 'x'\n```"} plugins={[code]} codeStyle={{ hljs: { background: "black" }, "hljs-keyword": { color: "blue" } }} />);
     expect((el.querySelector(".token.keyword") as HTMLElement).style.color).toBe("blue"); expect((el.querySelector(".ft-code") as HTMLElement).style.background).toBe("black");
+  });
+  it("knows the languages of the web", () => {
+    for (const l of ["js", "jsx", "ts", "tsx", "css", "html", "json", "bash", "python", "sql", "yaml", "markdown", "diff"]) {
+      show(<Markdown key={l} content={`\`\`\`${l}\n<div class="a">1</div> { "a": 1 } # x -- y\nselect 1;\n- a: b\n+ 'c'\n\`\`\``} plugins={[code]} animation={null} />);
+      expect(el.querySelector(".token"), l).not.toBeNull();
+    }
   });
   it("leaves an unknown language as text", () => { show(<Markdown content={"```nope\na < b\n```"} plugins={[code]} />); expect(el.querySelector("code")!.textContent).toBe("a < b\n"); });
   it("shows math, also in a message with HTML", () => {

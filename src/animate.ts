@@ -39,7 +39,7 @@ function toLines(nodes: ElementContent[]): ElementContent[][] {
 }
 
 /** Puts each new word in a span that animates once, when React adds it to the page. */
-export function animate(options: AnimateOptions) {
+export function animate(tree: Root, options: AnimateOptions): void {
   const { sep, box, style, customTags, settled, count } = options;
   const isNew = () => count.n++ >= settled;
 
@@ -113,7 +113,8 @@ export function animate(options: AnimateOptions) {
     node.children = next as typeof node.children;
   };
 
-  return () => (tree: Root) => { count.n = 0; walk(tree, true, true, true, false); };
+  count.n = 0;
+  walk(tree, true, true, true, false);
 }
 
 /** Colours from a Prism or highlight.js theme object, as in 1.x. */

@@ -1,4 +1,6 @@
 node_modules
 dist
+storybook-static
 yarn-error.log
 *storybook.log
+.storybook/*.lock

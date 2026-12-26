@@ -1,16 +1,16 @@
 {
  "npm-diff": {
-  "heapMB": 19.7,
+  "heapMB": 19.6,
   "heapMBRuns": [
-   19.6,
    19.7,
-   19.7
+   19.6,
+   19.6
   ],
-  "processMB": 466,
+  "processMB": 443,
   "processMBRuns": [
-   467,
-   453,
-   466
+   442,
+   443,
+   451
   ],
   "domNodes": 41070,
   "domNodesRuns": [
@@ -18,89 +18,11 @@
    41070,
    41070
   ],
-  "allocatedPerAnswerMB": 4180,
+  "allocatedPerAnswerMB": 4186,
   "allocatedPerAnswerMBRuns": [
-   4188,
-   4180,
-   4160
-  ]
- },
- "npm-word": {
-  "heapMB": 21.1,
-  "heapMBRuns": [
-   21.1,
-   21.1,
-   21.2
-  ],
-  "processMB": 557,
-  "processMBRuns": [
-   557,
-   570,
-   541
-  ],
-  "domNodes": 52330,
-  "domNodesRuns": [
-   52330,
-   52330,
-   52330
-  ],
-  "allocatedPerAnswerMB": 4196,
-  "allocatedPerAnswerMBRuns": [
-   4196,
-   4194,
-   4206
-  ]
- },
- "npm-diff, null when done": {
-  "heapMB": 10.1,
-  "heapMBRuns": [
-   10.1,
-   10.1,
-   10.2
-  ],
-  "processMB": 227,
-  "processMBRuns": [
-   228,
-   227,
-   227
-  ],
-  "domNodes": 28800,
-  "domNodesRuns": [
-   28800,
-   28800,
-   28800
-  ],
-  "allocatedPerAnswerMB": 4176,
-  "allocatedPerAnswerMBRuns": [
-   4176,
-   4174,
-   4192
-  ]
- },
- "react-markdown": {
-  "heapMB": 3.1,
-  "heapMBRuns": [
-   3.1,
-   3.1,
-   3.1
-  ],
-  "processMB": 79,
-  "processMBRuns": [
-   79,
-   85,
-   79
-  ],
-  "domNodes": 3600,
-  "domNodesRuns": [
-   3600,
-   3600,
-   3600
-  ],
-  "allocatedPerAnswerMB": 2972,
-  "allocatedPerAnswerMBRuns": [
-   2975,
-   2972,
-   2967
+   4186,
+   4155,
+   4222
   ]
  },
  "streamdown": {
@@ -110,11 +32,11 @@
    19,
    19
   ],
-  "processMB": 149,
+  "processMB": 145,
   "processMBRuns": [
-   149,
-   149,
-   149
+   144,
+   145,
+   148
   ],
   "domNodes": 18360,
   "domNodesRuns": [
@@ -122,37 +44,37 @@
    18360,
    18360
   ],
-  "allocatedPerAnswerMB": 473,
+  "allocatedPerAnswerMB": 483,
   "allocatedPerAnswerMBRuns": [
-   472,
-   473,
-   482
+   485,
+   483,
+   477
   ]
  },
- "prototype": {
-  "heapMB": 14,
+ "next-code": {
+  "heapMB": 15.2,
   "heapMBRuns": [
-   14,
-   14,
-   14
+   15.2,
+   15.2,
+   15.2
   ],
-  "processMB": 157,
+  "processMB": 197,
   "processMBRuns": [
-   152,
-   157,
-   157
+   189,
+   199,
+   197
   ],
-  "domNodes": 16680,
+  "domNodes": 13710,
   "domNodesRuns": [
-   16680,
-   16680,
-   16680
+   13710,
+   13710,
+   13710
   ],
-  "allocatedPerAnswerMB": 460,
+  "allocatedPerAnswerMB": 718,
   "allocatedPerAnswerMBRuns": [
-   462,
-   457,
-   460
+   724,
+   718,
+   712
   ]
  }
 }

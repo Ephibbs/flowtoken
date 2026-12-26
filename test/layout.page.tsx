@@ -1,0 +1,27 @@
+import { createRoot } from "react-dom/client";
+import { flushSync } from "react-dom";
+import { AnimatedMarkdown as Markdown, animations } from "../src/index.js";
+import { code } from "../src/code.js";
+const frame = () => new Promise((r) => requestAnimationFrame(r));
+const mount = (width: number) => { const el = document.createElement("div"); el.style.cssText = `width:${width}px;font:16px/24px Arial`; document.body.append(el); const root = createRoot(el);
+  return { el, show: (x: any) => flushSync(() => root.render(x)), end: () => { root.unmount(); el.remove(); } }; };
+const text = "Understanding asynchronous communication requires **considerable familiarity**, with concurrency (and *unpredictable*) distributed infrastructure. ".repeat(4);
+/** Where each letter sits on its line. */
+const lines = (el: Element) => { const out: string[] = []; let top = -99, line = ""; const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), range = document.createRange();
+  while (walker.nextNode()) { const n = walker.currentNode as Text; for (let i = 0; i < n.length; i++) { range.setStart(n, i); range.setEnd(n, i + 1); const r = range.getClientRects()[0]; if (!r || !n.data[i].trim()) continue; const mid = Math.round(r.bottom); if (Math.abs(mid - top) > 12) { if (line) out.push(line); line = ""; top = mid; } line += n.data[i]; } }
+  return [...out, line].join("\n"); };
+Object.assign(window, {
+  names: Object.keys(animations),
+  async lineBreaks(name: string, sep: "word" | "char") {
+    const m = mount(320); let s = ""; for (const c of text.match(/.{1,4}/gs)!) { s += c; m.show(<Markdown content={s} animation={name} sep={sep} animationDuration="0.01s" />); }
+    const spans = m.el.querySelectorAll(".ft-word").length; m.el.getAnimations({ subtree: true }).forEach((a) => a.finish()); const streamed = lines(m.el); m.show(<Markdown content={s} animation={null} />); const plain = lines(m.el); m.end();
+    return { same: streamed === plain, spans, streamed, plain };
+  },
+  async restarts(inline: boolean) {
+    const m = mount(400), fixed = { note: () => null }; let n = 0; const at = (s: string) => <Markdown content={s} animationDuration="0.05s" customComponents={inline ? { note: () => null } : fixed} />;
+    m.show(at("First words\n\nSecond")); await frame(); await frame(); m.el.addEventListener("animationstart", (e) => { if ((e.target as Element).textContent !== "word") n++; });
+    let s = "First words\n\nSecond"; for (let i = 0; i < 12; i++) { s += " word"; m.show(at(s)); await frame(); await frame(); if (i === 6) await new Promise((r) => setTimeout(r, 200)); } m.end(); return n;
+  },
+  running() { const m = mount(400); m.show(<Markdown content={"Hello\n\n- a\n\n```js\nlet a\n```"} />); const n = m.el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length; m.end(); return n; },
+  copyButton() { const m = mount(400); m.show(<Markdown content={"Text\n\n```js\nlet a = 1\n```"} plugins={[code]} />); const b = m.el.querySelector("button")!.getBoundingClientRect(), c = m.el.querySelector(".ft-code")!.getBoundingClientRect(); m.end(); return b.top >= c.top && b.bottom <= c.bottom && b.right <= c.right; },
+});

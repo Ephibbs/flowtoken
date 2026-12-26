@@ -38,30 +38,43 @@
    "hast-util-to-jsx-runtime 6"
   ]
  },
- "prototype": {
-  "minKB": 242,
-  "gzipKB": 75,
-  "top": [
-   "marked 40",
-   "micromark-core-commonmark 27",
-   "property-information 19",
-   "mdast-util-to-markdown 18",
-   "react-syntax-highlighter 12",
-   "mdast-util-from-markdown 11",
-   "refractor 11"
-  ]
- },
- "prototype + sanitized HTML": {
-  "minKB": 433,
-  "gzipKB": 126,
+ "flowtoken 2": {
+  "minKB": 401,
+  "gzipKB": 119,
   "top": [
    "parse5 140",
-   "marked 40",
    "entities 33",
+   "remend 28",
    "micromark-core-commonmark 27",
-   "property-information 19",
+   "property-information 18",
    "mdast-util-to-markdown 18",
-   "react-syntax-highlighter 12"
+   "own code 12"
+  ]
+ },
+ "flowtoken 2 + code": {
+  "minKB": 495,
+  "gzipKB": 151,
+  "top": [
+   "parse5 140",
+   "refractor 89",
+   "entities 33",
+   "remend 28",
+   "micromark-core-commonmark 27",
+   "property-information 18",
+   "mdast-util-to-markdown 18"
+  ]
+ },
+ "flowtoken 2 + code + math": {
+  "minKB": 775,
+  "gzipKB": 233,
+  "top": [
+   "katex 268",
+   "parse5 140",
+   "refractor 89",
+   "entities 33",
+   "remend 28",
+   "micromark-core-commonmark 27",
+   "property-information 18"
   ]
  }
 }

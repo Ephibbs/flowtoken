@@ -4,9 +4,9 @@ import { flushSync } from "react-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { AnimatedMarkdown as Npm } from "flowtoken";
-import { AnimatedMarkdown as Main } from "flowtoken-main";
+import { AnimatedMarkdown as Next } from "flowtoken-next";
+import { code } from "flowtoken-next/code";
 import { Streamdown } from "streamdown";
-import { Prototype } from "./prototype.jsx";
 import { doc, chunks } from "./doc.js";
 
 const V = {
@@ -14,10 +14,12 @@ const V = {
   "npm-word": (c) => <Npm content={c} sep="word" animationDuration="0.5s" />,
   "npm-off": (c) => <Npm content={c} animation={null} />,
   "npm-inline-custom": (c) => <Npm content={c} animationDuration="0.5s" customComponents={{ note: ({ children }) => <b>{children}</b> }} />,
-  "main-diff": (c) => <Main content={c} animationDuration="0.5s" />,
+  "next": (c) => <Next content={c} animationDuration="0.5s" />,
+  "next-code": (c) => <Next content={c} animationDuration="0.5s" plugins={[code]} />,
+  "next-off": (c) => <Next content={c} animation={null} plugins={[code]} />,
+  "next-inline-custom": (c) => <Next content={c} animationDuration="0.5s" plugins={[code]} customComponents={{ note: ({ children }) => <b>{children}</b> }} />,
   "react-markdown": (c) => <ReactMarkdown remarkPlugins={[remarkGfm]}>{c}</ReactMarkdown>,
   "streamdown": (c) => <Streamdown animated isAnimating>{c}</Streamdown>,
-  "prototype": (c) => <Prototype content={c} />,
 };
 const frame = () => new Promise((r) => requestAnimationFrame(r));
 const mount = () => { const el = document.createElement("div"); el.style.width = "640px"; document.body.append(el); return { el, root: createRoot(el) }; };

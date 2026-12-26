@@ -5,8 +5,9 @@ const cases = {
   "flowtoken 1.0.40": 'export { AnimatedMarkdown } from "flowtoken"',
   "streamdown": 'export { Streamdown } from "streamdown"',
   "react-markdown + gfm": 'export { default } from "react-markdown"; export { default as g } from "remark-gfm"',
-  "prototype": 'export { Prototype } from "./prototype.jsx"',
-  "prototype + sanitized HTML": 'export { Prototype } from "./prototype.jsx"; export { default as r } from "rehype-raw"; export { default as s } from "rehype-sanitize"',
+  "flowtoken 2": 'export { AnimatedMarkdown } from "../dist/index.js"',
+  "flowtoken 2 + code": 'export { AnimatedMarkdown } from "../dist/index.js"; export { code } from "../dist/code.js"',
+  "flowtoken 2 + code + math": 'export { AnimatedMarkdown } from "../dist/index.js"; export { code } from "../dist/code.js"; export { math } from "../dist/math.js"',
 };
 const out = {};
 for (const [name, contents] of Object.entries(cases)) {

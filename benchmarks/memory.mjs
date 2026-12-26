@@ -3,9 +3,10 @@ import { chromium } from "playwright";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import { bundle, here } from "./build.mjs";
-const css = fs.readFileSync(here + "/node_modules/flowtoken/dist/styles.css", "utf8") + ".ft-word{animation:ft-fadeIn .5s ease-in-out}";
+const css = fs.readFileSync(here + "/node_modules/flowtoken/dist/styles.css", "utf8") + fs.readFileSync(here + "/../dist/styles.css", "utf8");
 const js = (await bundle("page.jsx")).outputFiles[0].text, MESSAGES = 10, CHARS = 6000;
-const cases = { "npm-diff": {}, "npm-word": {}, "npm-diff, null when done": { name: "npm-diff", then: "npm-off" }, "react-markdown": {}, "streamdown": {}, "prototype": {} };
+const cases = { "npm-diff": {}, "npm-word": {}, "npm-diff, null when done": { name: "npm-diff", then: "npm-off" }, "react-markdown": {}, "streamdown": {}, "next": {}, "next-code": {} };
+if (process.env.ONLY) for (const k of Object.keys(cases)) if (!process.env.ONLY.split(",").includes(k)) delete cases[k];
 const run = async (label, { name = label, then }) => {
   const browser = await chromium.launch(), page = await browser.newPage(), cdp = await page.context().newCDPSession(page), root = await browser.newBrowserCDPSession();
   await page.setContent(`<style>${css}</style>`); await page.addScriptTag({ content: js, type: "module" }); await page.waitForFunction("window.stream");

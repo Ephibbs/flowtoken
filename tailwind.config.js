@@ -1,5 +1,6 @@
+import typography from '@tailwindcss/typography';
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+export default {
   content: [
     './stories/**/*.{js,ts,jsx,tsx,mdx}',
     './stories/**/*.{js,ts,jsx,tsx,mdx}',
@@ -7,6 +8,6 @@ module.exports = {
   theme: {
     extend: {},
   },
-  plugins: [require('@tailwindcss/typography')],
+  plugins: [typography],
 };
 

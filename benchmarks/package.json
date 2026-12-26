@@ -5,19 +5,19 @@
   "scripts": {
     "size": "node size.mjs",
     "stream": "node stream.mjs",
-    "memory": "node memory.mjs", "bugs": "node bugs.mjs"
+    "memory": "node memory.mjs",
+    "bugs": "node bugs.mjs",
+    "check": "node check.mjs",
+    "compare": "node compare.mjs"
   },
   "dependencies": {
     "esbuild": "^0.25.0",
     "flowtoken": "1.0.40",
-    "marked": "^16.0.0",
     "playwright": "^1.55.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-markdown": "^10.1.0",
     "react-syntax-highlighter": "^16.1.0",
-    "rehype-raw": "^7.0.0",
-    "rehype-sanitize": "^6.0.0",
     "remark-gfm": "^4.0.1",
     "streamdown": "^2.0.0"
   }

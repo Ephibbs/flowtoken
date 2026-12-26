@@ -1,10 +1,10 @@
 import { chromium } from "playwright";
 import fs from "node:fs";
 import { bundle, here } from "./build.mjs";
-const css = fs.readFileSync(here + "/node_modules/flowtoken/dist/styles.css", "utf8") + ".ft-word{animation:ft-fadeIn .5s ease-in-out}";
+const css = fs.readFileSync(here + "/node_modules/flowtoken/dist/styles.css", "utf8") + fs.readFileSync(here + "/../dist/styles.css", "utf8");
 const js = (await bundle("page.jsx")).outputFiles[0].text;
 const CHARS = +(process.env.CHARS || 6000), RUNS = +(process.env.RUNS || 3);
-const names = (process.env.ONLY || "npm-diff,npm-word,npm-off,npm-inline-custom,main-diff,react-markdown,streamdown,prototype").split(",");
+const names = (process.env.ONLY || "npm-diff,npm-word,npm-off,npm-inline-custom,react-markdown,streamdown,next,next-code,next-inline-custom").split(",");
 const med = (a) => [...a].sort((x, y) => x - y)[a.length >> 1], q = (a, p) => [...a].sort((x, y) => x - y)[Math.floor(a.length * p)];
 const browser = await chromium.launch();
 const open = async () => { const page = await browser.newPage(); await page.setContent(`<style>${css}</style>`); await page.addScriptTag({ content: js, type: "module" }); await page.waitForFunction("window.stream"); const cdp = await page.context().newCDPSession(page); return { page, cdp }; };

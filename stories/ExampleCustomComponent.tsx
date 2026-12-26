@@ -2,7 +2,7 @@ import React from 'react';
 
 const CustomComponent = ({ content }: { content: string }) => {
     const removedBraces = content.replace(/{{|}}/g, '');
-    const timeoutRef = React.useRef<NodeJS.Timeout>();
+    const timeoutRef = React.useRef<ReturnType<typeof setTimeout>>(undefined);
 
     const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
         if (timeoutRef.current) {

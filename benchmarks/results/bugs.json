@@ -1,0 +1,28 @@
+{
+ "words split across two lines (diff)": "12 words broken over a line end, no hyphen (123 joins)",
+ "a big chunk jumps to its own line (diff)": "first chunk ends at 79 of 400 px, second starts on a new line",
+ "inline customComponents (#23)": "finished first paragraph restarted 10 times in 10 tokens, DOM thrown away",
+ "stable customComponents": "finished first paragraph restarted 1 times in 10 tokens, DOM kept",
+ "animation set to null when done": "whole message unmounted and rebuilt",
+ "animation switched to 'none'": "ok",
+ "partial markdown visible (#5)": "raw syntax on screen in 21 of 29 updates",
+ "content replaced (diff)": "asked for \"Oh, Hello world!\", shows \"Hello worldorld!\"",
+ "final text after streaming equals static": "equal",
+ "copy button without Tailwind": "button at y 8, its code block at y 88",
+ "code themes (#22)": "default 7 colours, hljs github theme 1 colours; docco import has .docco: false",
+ "raw HTML from the model": "rendered live: style, iframe, form, input",
+ "raw HTML with an event handler": "<p><span style=\"animation-name: ft-fadeIn; animation-duration: 1s; animation-timing-function: ease-in-out; animation-iteration-count: 1; white-space: pre-wrap; display: inline-block;\"><b>x</b></span><",
+ "math (#24)": "shows \"Euler $e^{ix}$\"",
+ "table markup": "<td><span >1</span></td><td><span >2</span></td>",
+ "reduced motion respected": "no, 1 animation still runs",
+ "reactErrors": [
+  [
+   "An empty string (\"\") was passed to the %s attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to %s instead of an empty string.",
+   1
+  ],
+  [
+   "Expected `%s` listener to be a function, instead got a value of `%s` type. onClick string",
+   1
+  ]
+ ]
+}

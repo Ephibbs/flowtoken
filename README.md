@@ -1,190 +1,181 @@
-# FlowToken 🌊
-### A smooth Animation Library for LLM Text Streaming
+# FlowToken
 
-![flow token demo](https://nextjs-omega-five-46.vercel.app/demo.gif)
+Smooth animations for streaming LLM text in React.
 
-FlowToken is a React component library designed to enhance the visual presentation of text streaming from large language models (LLMs). This library offers a variety of animations that make the text appear smoothly and dynamically, providing an engaging user experience.
+![FlowToken demo](https://nextjs-omega-five-46.vercel.app/demo.gif)
 
-## Demo
+FlowToken shows markdown from a language model while it streams. Each new word fades, blurs or slides in, unfinished markdown stays hidden, and long answers stay fast.
 
-Try the demo here: [Demo link](https://nextjs-omega-five-46.vercel.app/)
+[Demo](https://nextjs-omega-five-46.vercel.app/) · [Changelog](CHANGELOG.md) · [Upgrading from 1.x](#upgrading-from-1x)
 
-## Features
-
-FlowToken includes several key features:
-
-- **Customizable Animations:** A range of animations such as fade, blur-in, drop-in, slide from the left, typewriter effect, word pull-up, flip text, gradual spacing, and more.
-- **Smooth Text Streaming:** Options to control the speed and manner of text appearance to handle the variability in text generation speed.
-- **Responsive and Lightweight:** Optimized for performance and compatibility across all modern browsers.
-
-## Installation
-
-Install FlowToken using npm:
+## Install
 
 ```bash
 npm install flowtoken
 ```
 
-Or using yarn:
+FlowToken needs React 18 or later.
 
-```bash
-yarn add flowtoken
-```
-
-## Usage
-
-## Markdown Support
-
-To use markdown, import the `AnimatedMarkdown` component.
+## Use
 
 ```jsx
-import React from 'react';
+import { AnimatedMarkdown } from "flowtoken";
+import "flowtoken/styles.css";
 
-import { AnimatedMarkdown } from 'flowtoken';
-// import the flowtoken css in order to use the animations
-import 'flowtoken/dist/styles.css';
-
-const App = () => {
-  return (
-    <AnimatedMarkdown
-      content="## Hello, world!"
-      animation="fadeIn"
-      animationDuration="0.5s"
-      animationTimingFunction="ease-in-out"
-    />
-  );
-};
-
-export default App;
+<AnimatedMarkdown content={text} animation="fadeIn" animationDuration="0.5s" />
 ```
 
-### Real World with Vercel AI SDK
+Give `content` the whole text so far each time, not only the new part.
+
+### With the AI SDK
 
 ```jsx
-'use client'
+"use client";
 
-import { useChat } from 'ai/react'
-import { AnimatedMarkdown } from 'flowtoken';
-import 'flowtoken/dist/styles.css';
+import { useState } from "react";
+import { useChat } from "@ai-sdk/react";
+import { AnimatedMarkdown } from "flowtoken";
+import "flowtoken/styles.css";
 
 export default function Chat() {
-  const { messages, input, handleInputChange, handleSubmit } = useChat()
+  const [input, setInput] = useState("");
+  const { messages, sendMessage, status } = useChat();
 
   return (
     <div>
-      {messages.map(m => (
-        <div key={m.id}>
-          {m.role}: <AnimatedMarkdown content={m.content}
-            animation="dropIn"
-            animationDuration="0.5s"
-            animationTimingFunction="ease-in-out"
-            />
-        </div>
-      ))}
-
-      <form onSubmit={handleSubmit}>
-        <label>
-          Say something...
-          <input
-            value={input}
-            onChange={handleInputChange}
-          />
-        </label>
+      {messages.map((message, i) => {
+        const streaming = status === "streaming" && i === messages.length - 1;
+        const text = message.parts.map((part) => (part.type === "text" ? part.text : "")).join("");
+        return message.role === "user" ? (
+          <p key={message.id}>{text}</p>
+        ) : (
+          <AnimatedMarkdown key={message.id} content={text} animation={streaming ? "fadeIn" : null} />
+        );
+      })}
+      <form onSubmit={(e) => { e.preventDefault(); sendMessage({ text: input }); setInput(""); }}>
+        <input value={input} onChange={(e) => setInput(e.target.value)} />
       </form>
     </div>
-  )
+  );
 }
 ```
 
-### Custom Components
+Keep the `key` the same while a message streams. A new key starts all of its animations again.
 
-You can use custom components by passing a `customComponents` prop to the `AnimatedMarkdown` component where the key is xml tag (ex. `MyComponent`) to match and the value is the component to render. Then just prompt your LLM to output the custom component syntax and it will be rendered with your custom component.
+## Props
+
+| Prop | Default | |
+|---|---|---|
+| `content` | | The markdown so far |
+| `animation` | `"fadeIn"` | A name from the list below, your own keyframes, or `null` for none |
+| `animationDuration` | `"1s"` | |
+| `animationTimingFunction` | `"ease-in-out"` | |
+| `sep` | `"word"` | What animates: `"word"` or `"char"` |
+| `plugins` | `[]` | `math`, see below |
+| `customComponents` | `{}` | Components for your own tags |
+| `codeStyle` | | A Prism or highlight.js theme object |
+| `imgHeight` | `"20rem"` | Height of images |
+
+Animations: `fadeIn`, `blurIn`, `blurAndSharpen`, `slideUp`, `dropIn`, `slideInFromLeft`, `fadeAndScale`, `bounceIn`, `elastic`, `rotateIn`, `wave`, `typewriter`, `highlight`, `colorTransition`.
+
+For your own, write the keyframes and pass their name:
+
+```css
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+}
+```
+
+```jsx
+<AnimatedMarkdown content={text} animation="rise" />
+```
+
+People who ask their system for reduced motion see the text without animation.
+
+## Code
+
+Code is highlighted, in 47 common languages and in JSX and TSX. For more, use Prism's through refractor:
+
+```jsx
+import { refractor } from "flowtoken/code";
+import zig from "refractor/zig";
+
+refractor.register(zig);
+```
+
+The colours follow the `color-scheme` of your page. Change them with CSS variables on any parent:
+
+```css
+.chat {
+  --ft-code-background: #111;
+  --ft-code-text: #eee;
+  --ft-code-comment: #888;
+  --ft-code-keyword: #c9f;
+  --ft-code-string: #9d9;
+  --ft-code-number: #fa8;
+  --ft-code-function: #8bf;
+  --ft-code-tag: #f9a;
+  --ft-code-punctuation: #aaa;
+}
+```
+
+If you never show code, import from `flowtoken/core`. It is the same component without highlighting, 68 KB gzipped instead of 108 KB.
+
+## Math
+
+```bash
+npm install remark-math rehype-katex katex
+```
+
+```jsx
+import { math } from "flowtoken/math";
+import "katex/dist/katex.min.css";
+
+<AnimatedMarkdown content={text} plugins={[math]} />
+```
+
+`$5 and $10` is math also. If your text has prices, use `createMath({ singleDollar: false })` and write math as `$$x$$`. Call it once, outside your component.
+
+## Custom components
+
+Tell the model to write a tag, and give the tag a component. It gets the attributes as props.
 
 ```jsx
 const customComponents = {
-  'customcomponent': ({ animateText, node, children, ...props }: any) => {
-    return (
-      <>
-        {animateText(<div {...props}>{children}</div>)}
-      </>
-    )
-  },
-}
-...
-<AnimatedMarkdown content="Hello, world! <customcomponent>This is a custom component</customcomponent>" customComponents={customComponents} />
+  weather: ({ city }) => <WeatherCard city={city} />,
+  note: ({ children, animateText }) => <aside>{animateText(children)}</aside>,
+};
+
+<AnimatedMarkdown content={'It is sunny. <weather city="Lisbon" />'} customComponents={customComponents} />
 ```
 
-#### Example
+- HTML has no upper case: `<MyTag cityName="x">` gives `mytag` with the prop `cityname`.
+- The component appears with the message's animation. If it uses `animateText`, only that text animates.
+- To give it an animation of its own, set `animation` in its CSS. `animation: none` turns it off.
+- The text inside your tag comes as it is. `animateText` animates it.
+- Event handlers, `style` and unsafe links never reach your component.
 
-This is an example of a custom component. <ArticlePreview triggerText="Github" title="FlowToken" description="This is an example of a custom component." link="https://github.com/data-maki/flowtoken" />
+## HTML
 
+HTML that formats text is shown, such as `<br>`, `<sub>`, `<details>` and tables. All other tags are removed, and so are attributes like `style` and `class`. To allow a tag, such as `iframe`, give it a component and check its `src` there. In development, the console names each tag that was removed.
 
-### AnimatedMarkdown Props
+## Upgrading from 1.x
 
-- **content** (string): The text to be displayed.  
-- **sep** (`"word"` | `"char"`): How to split and animate the content. Defaults to `"word"`.  
-- **animation** (string | `null`): Name of the CSS animation to apply (e.g. `fadeIn`, `dropIn`). Set to `null` to disable animations on completed messages.  
-- **animationDuration** (string): CSS duration of the animation (e.g. `0.6s`).  
-- **animationTimingFunction** (string): CSS timing function for the animation (e.g. `ease`, `ease-in-out`).  
-- **codeStyle** (object): The syntax-highlighter style object to use for code blocks.  
-- **customComponents** (Record<string, React.ComponentType>):  
-  Map of regex patterns or custom tag names to React components. Use this to render arbitrary LLM-emitted syntax.  
-- **imgHeight** (string): Default height for rendered images (e.g. `200px`).  
+The props keep their names, and `flowtoken/dist/styles.css` still works. Check these:
 
-## Animations
-
-FlowToken supports various CSS animations:
-- **fadeIn**
-- **blurIn**
-- **typewriter**
-- **slideInFromLeft**
-- **fadeAndScale**
-- **rotateIn**
-- **bounceIn**
-- **elastic**
-- **highlight**
-- **blurAndSharpen**
-- **dropIn**
-- **slideUp**
-- **wave**
-
-For custom animations, define your keyframes in CSS wrap it in a class and pass the animation name to the `animation` prop.
-
-```css
-/* custom-styles.css */
-
-@keyframes custom-animation {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.custom-animation {
-  animation: custom-animation 1s ease-in-out;
-}
-```
-
-```jsx
-import 'custom-styles.css';
-...
-<AnimatedMarkdown content="Hello, world!" animation="custom-animation" />
-```
-
-### Notes
-
-To lower the memory footprint, disable animations by setting the `animation` parameter to `null` on any completed messages.
-
-If using tailwind with generated markdown, be sure to setup tailwind typography: [https://github.com/tailwindlabs/tailwindcss-typography](here)
-
-and add `prose lg:prose-md prose-pre:p-0 prose-pre:m-0 prose-pre:bg-transparent` to your flowtoken markdown container.
+1. Code is highlighted as before, with new colours. Less common languages now need `refractor.register`, see [Code](#code).
+2. If your model writes HTML, check the tags you need. Unsafe ones now need a component.
+3. Custom components that stand on their own, outside a paragraph, now animate also.
+4. Replace `sep="diff"` with `"word"`. Both now do the same.
+5. If your CSS styles the code block, update it: the markup and classes are new. The Tailwind classes for `pre` are not needed.
+6. Your setup most likely stays the same: 1.x already needed React 18 and tools that load ES modules, through `react-markdown`. If your Jest config lists packages to transform, add `flowtoken` to it. To `require` FlowToken in Node, use Node 20.19, 22.12 or later.
+7. Import only from `flowtoken`, `flowtoken/core`, `flowtoken/code` and `flowtoken/math`. Other files, such as `flowtoken/dist/components/SplitText`, can no longer be imported.
+8. In TypeScript, `sep` is `"word" | "char" | "diff"`. A variable of type `string` gives an error.
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit pull requests or open issues to suggest features or report bugs.
+`npm test` runs the tests, `npm run storybook` shows the component, and `benchmarks/` measures size, speed and memory. Issues and pull requests are welcome.
 
 ## License
 
-FlowToken is MIT licensed.
+[MIT](LICENSE)

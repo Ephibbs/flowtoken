@@ -54,9 +54,6 @@
   from {
     color: red;
   }
-  to {
-    color: black;
-  }
 }
 
 @keyframes ft-rotateIn {
@@ -93,7 +90,7 @@
 
 @keyframes ft-highlight {
   from {
-    background-color: yellow;
+    background-color: rgb(250 204 21 / 0.55);
   }
   to {
     background-color: transparent;
@@ -145,14 +142,142 @@
   }
 }
 
-:root { 
-  --ft-marker-animation: none;
+/* Each new word, line of code and list item animates once. The message sets the variables. */
+.ft-word {
+  animation: var(--ft-animation);
+}
+.ft-line,
+.ft-fade {
+  animation: ft-fadeIn var(--ft-duration, 1s) var(--ft-timing, ease-in-out);
+}
+.ft-box,
+.ft-item {
+  display: inline-block;
+  max-width: 100%;
+}
+.ft-box {
+  white-space: pre-wrap;
+}
+.ft-nowrap {
+  white-space: nowrap;
+}
+/* Around the app's own component. It has no box, so the component keeps its layout.
+   :where() lets an animation of the component itself win. */
+.ft-custom {
+  display: contents;
+}
+:where(.ft-new) > * {
+  animation: var(--ft-animation);
+}
+.ft-image {
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
-.ft-custom-li::marker {
-  animation: var(--ft-marker-animation);
+/* Code. Set these variables on any parent to change the theme. They follow the page's color-scheme. */
+.ft-code {
+  position: relative;
+  margin: 1em 0;
+  border-radius: var(--ft-code-radius, 0.5rem);
+  background: var(--ft-code-background, #f6f6f7);
+  background: var(--ft-code-background, light-dark(#f6f6f7, #1c1d1f));
+  color: var(--ft-code-text, #24262b);
+  color: var(--ft-code-text, light-dark(#24262b, #e4e5e7));
+}
+.ft-code pre {
+  margin: 0;
+  padding: 1em;
+  overflow-x: auto;
+  background: none;
+  color: inherit;
+  font-size: 0.875em;
+  line-height: 1.6;
+}
+.ft-code code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--ft-code-font, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: inherit;
+}
+.ft-copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  display: flex;
+  padding: 0.35rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: var(--ft-code-background, #f6f6f7);
+  background: var(--ft-code-background, light-dark(#f6f6f7, #1c1d1f));
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+}
+.ft-copy:hover,
+.ft-copy:focus-visible {
+  opacity: 1;
+}
+.ft-code .token.comment,
+.ft-code .token.prolog,
+.ft-code .token.doctype,
+.ft-code .token.cdata {
+  color: var(--ft-code-comment, #6b7079);
+  color: var(--ft-code-comment, light-dark(#6b7079, #8b9099));
+}
+.ft-code .token.keyword,
+.ft-code .token.atrule,
+.ft-code .token.important,
+.ft-code .token.rule {
+  color: var(--ft-code-keyword, #8a3ab9);
+  color: var(--ft-code-keyword, light-dark(#8a3ab9, #c99bf0));
+}
+.ft-code .token.string,
+.ft-code .token.char,
+.ft-code .token.attr-value,
+.ft-code .token.regex,
+.ft-code .token.inserted,
+.ft-code .token.url {
+  color: var(--ft-code-string, #1a7346);
+  color: var(--ft-code-string, light-dark(#1a7346, #8fd3a5));
+}
+.ft-code .token.number,
+.ft-code .token.boolean,
+.ft-code .token.constant,
+.ft-code .token.symbol,
+.ft-code .token.deleted {
+  color: var(--ft-code-number, #b0470f);
+  color: var(--ft-code-number, light-dark(#b0470f, #f0a878));
+}
+.ft-code .token.function,
+.ft-code .token.class-name,
+.ft-code .token.builtin,
+.ft-code .token.selector {
+  color: var(--ft-code-function, #1f5fbf);
+  color: var(--ft-code-function, light-dark(#1f5fbf, #8bbcf7));
+}
+.ft-code .token.tag,
+.ft-code .token.property,
+.ft-code .token.attr-name,
+.ft-code .token.variable,
+.ft-code .token.parameter {
+  color: var(--ft-code-tag, #a8324a);
+  color: var(--ft-code-tag, light-dark(#a8324a, #f09aaa));
+}
+.ft-code .token.punctuation,
+.ft-code .token.operator {
+  color: var(--ft-code-punctuation, #5b6068);
+  color: var(--ft-code-punctuation, light-dark(#5b6068, #a5a9b0));
 }
 
-.ft-code-block {
-  animation: var(--ft-marker-animation);
+@media (prefers-reduced-motion: reduce) {
+  .ft-word,
+  .ft-line,
+  .ft-fade,
+  .ft-item,
+  .ft-new > * {
+    animation: none !important;
+  }
 }

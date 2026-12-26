@@ -1,0 +1,80 @@
+{
+ "flowtoken 1.0.40": {
+  "minKB": 2098,
+  "gzipKB": 646,
+  "top": [
+   "highlight.js 997",
+   "refractor 589",
+   "parse5 141",
+   "react-syntax-highlighter 93",
+   "entities 33",
+   "micromark-core-commonmark 28",
+   "property-information 28"
+  ]
+ },
+ "streamdown": {
+  "minKB": 646,
+  "gzipKB": 199,
+  "top": [
+   "parse5 140",
+   "streamdown 108",
+   "marked 66",
+   "rehype-harden 52",
+   "entities 33",
+   "tailwind-merge 31",
+   "remend 29"
+  ]
+ },
+ "react-markdown + gfm": {
+  "minKB": 167,
+  "gzipKB": 51,
+  "top": [
+   "micromark-core-commonmark 27",
+   "property-information 18",
+   "mdast-util-to-markdown 18",
+   "mdast-util-from-markdown 11",
+   "mdast-util-to-hast 11",
+   "micromark 9",
+   "hast-util-to-jsx-runtime 6"
+  ]
+ },
+ "flowtoken 2": {
+  "minKB": 324,
+  "gzipKB": 108,
+  "top": [
+   "refractor 108",
+   "remend 28",
+   "micromark-core-commonmark 27",
+   "property-information 18",
+   "mdast-util-to-markdown 18",
+   "own code 16",
+   "mdast-util-from-markdown 11"
+  ]
+ },
+ "flowtoken 2 core": {
+  "minKB": 208,
+  "gzipKB": 68,
+  "top": [
+   "remend 28",
+   "micromark-core-commonmark 27",
+   "property-information 18",
+   "mdast-util-to-markdown 18",
+   "own code 15",
+   "mdast-util-from-markdown 11",
+   "mdast-util-to-hast 11"
+  ]
+ },
+ "flowtoken 2 + math": {
+  "minKB": 604,
+  "gzipKB": 189,
+  "top": [
+   "katex 268",
+   "refractor 108",
+   "remend 28",
+   "micromark-core-commonmark 27",
+   "property-information 18",
+   "mdast-util-to-markdown 18",
+   "own code 16"
+  ]
+ }
+}

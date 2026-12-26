@@ -1,0 +1,24 @@
+{
+ "npm-diff": {
+  "heapMB": 17.9,
+  "heapMBRuns": [
+   17.9,
+   17.8
+  ],
+  "processMB": 395,
+  "processMBRuns": [
+   394,
+   395
+  ],
+  "domNodes": 33764,
+  "domNodesRuns": [
+   33764,
+   33764
+  ],
+  "allocatedPerAnswerMB": 1274,
+  "allocatedPerAnswerMBRuns": [
+   1274,
+   1258
+  ]
+ }
+}

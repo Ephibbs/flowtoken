@@ -6,7 +6,7 @@ Smooth animations for streaming LLM text in React.
 
 FlowToken shows markdown from a language model while it streams. Each new word fades, blurs or slides in, unfinished markdown stays hidden, and long answers stay fast.
 
-[Demo](https://nextjs-omega-five-46.vercel.app/) · [Changelog](CHANGELOG.md) · [Moving from 1.x](#moving-from-1x)
+[Demo](https://nextjs-omega-five-46.vercel.app/) · [Changelog](CHANGELOG.md) · [Upgrading from 1.x](#upgrading-from-1x)
 
 ## Install
 

@@ -159,6 +159,8 @@ const customComponents = {
 ```
 
 - HTML has no upper case: `<MyTag cityName="x">` gives `mytag` with the prop `cityname`.
+- The component appears with the message's animation. If it uses `animateText`, only that text animates.
+- To give it an animation of its own, set `animation` in its CSS. `animation: none` turns it off.
 - The text inside your tag comes as it is. `animateText` animates it.
 - Event handlers, `style` and unsafe links never reach your component.
 
@@ -172,7 +174,7 @@ The props keep their names, and `flowtoken/dist/styles.css` still works. Check t
 
 1. If you show code, add `plugins={[code]}`. Without it, code has no highlighting.
 2. If your model writes HTML, check the tags you need. Unsafe ones now need a component.
-3. If a custom component faded in by itself, use `animateText` in it.
+3. Custom components that stand on their own, outside a paragraph, now animate also.
 4. Replace `sep="diff"` with `"word"`. Both now do the same.
 5. If your CSS styles the code block, update it: the markup and classes are new. The Tailwind classes for `pre` are not needed.
 6. Use React 18 or later. If you `require` FlowToken in Node, use Node 20.19, 22.12 or later. Tools that only load CommonJS, such as some Jest setups, need to transform the package.

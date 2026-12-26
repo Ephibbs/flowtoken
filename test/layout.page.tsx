@@ -22,6 +22,18 @@ Object.assign(window, {
     m.show(at("First words\n\nSecond")); await frame(); await frame(); m.el.addEventListener("animationstart", (e) => { if ((e.target as Element).textContent !== "word") n++; });
     let s = "First words\n\nSecond"; for (let i = 0; i < 12; i++) { s += " word"; m.show(at(s)); await frame(); await frame(); if (i === 6) await new Promise((r) => setTimeout(r, 200)); } m.end(); return n;
   },
+  async custom(name: string) {
+    const parts = { card: ({ children }: any) => <div className="card" style={{ border: "1px solid", margin: 10 }}>{children}</div>, spin: () => <div className="spin">x</div>, chip: () => <b className="chip">chip</b> };
+    const s = 'Text <chip></chip> more\n\n<card>wide</card>\n\n<spin></spin>\n\nend', m = mount(320); let starts = 0;
+    const style = document.createElement("style"); style.textContent = "@keyframes own { to { rotate: 9deg } } .spin { animation: own 9s }"; document.head.prepend(style);
+    const at = (text: string, animation: any) => <Markdown content={text} animation={animation} animationDuration="0.05s" customComponents={parts} />;
+    const box = () => ["card", "chip"].map((c) => { const r = m.el.querySelector(`.${c}`)!, e = m.el.getBoundingClientRect(), b = r.getBoundingClientRect(); return [b.x - e.x, b.y - e.y, b.width, b.height].map(Math.round).join(); }).join(" ");
+    m.el.addEventListener("animationstart", (e) => { if ((e.target as Element).matches(".card,.chip")) starts++; });
+    m.show(at(s, name)); const names = ["card", "chip", "spin"].map((c) => getComputedStyle(m.el.querySelector(`.${c}`)!).animationName);
+    await new Promise((r) => setTimeout(r, 250)); m.show(at(s + " more", name)); await new Promise((r) => setTimeout(r, 100)); const streamed = box(); m.end();
+    const n = mount(320); flushSync(() => {}); n.show(at(s + " more", null)); m.el = n.el; const plain = box(); n.end(); style.remove();
+    return { names, starts, streamed, plain };
+  },
   running() { const m = mount(400); m.show(<Markdown content={"Hello\n\n- a\n\n```js\nlet a\n```"} />); const n = m.el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length; m.end(); return n; },
   copyButton() { const m = mount(400); m.show(<Markdown content={"Text\n\n```js\nlet a = 1\n```"} plugins={[code]} />); const b = m.el.querySelector("button")!.getBoundingClientRect(), c = m.el.querySelector(".ft-code")!.getBoundingClientRect(); m.end(); return b.top >= c.top && b.bottom <= c.bottom && b.right <= c.right; },
 });

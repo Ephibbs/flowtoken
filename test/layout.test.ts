@@ -29,6 +29,13 @@ it("breaks lines at the same places as plain text, for each animation", async ()
   }
 }, 60000);
 it("does not start a finished animation again", async () => { expect(await run("restarts", false)).toBe(0); expect(await run("restarts", true)).toBe(0); });
+it("animates a custom component once, and leaves its layout and its own animation alone", async () => {
+  for (const name of ["fadeIn", "slideUp"]) {
+    const r = await run("custom", name);
+    expect(r.names).toEqual([`ft-${name}`, `ft-${name}`, "own"]); expect(r.starts).toBe(2);
+    expect(r.streamed).toBe(r.plain); expect(r.plain).toMatch(/^10,\d+,300,/);
+  }
+});
 it("puts the copy button on its code block, without Tailwind", async () => { expect(await run("copyButton")).toBe(true); });
 it("respects reduced motion", async () => { expect(await run("running")).toBeGreaterThan(0); await page.emulateMedia({ reducedMotion: "reduce" }); expect(await run("running")).toBe(0); });
 });

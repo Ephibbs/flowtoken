@@ -1,4 +1,4 @@
-import { createContext, createElement, Fragment, isValidElement, useContext, useEffect, useRef, useState, type ComponentPropsWithoutRef, type ComponentType, type CSSProperties, type ReactNode } from "react";
+import { createContext, createElement, Fragment, isValidElement, useContext, useEffect, useMemo, useRef, useState, type ComponentPropsWithoutRef, type ComponentType, type CSSProperties, type ReactNode } from "react";
 import { splitText, type Separator } from "./words.js";
 
 export interface Settings {
@@ -41,19 +41,36 @@ export function animateChildren(children: ReactNode, css: CSSProperties, on: boo
   });
 }
 
+/** HTML allows these only directly in their parent, so nothing can go around them. */
+const FIXED = new Set("li dt dd summary caption colgroup col thead tbody tfoot tr td th".split(" "));
+
 const wrappers = new Map<string, ComponentType<any>>();
 /** One stable component for each tag. It reads the app's component from the context, so an inline object does not rebuild the message. */
 export function customWrapper(tag: string): ComponentType<any> {
   let wrapper = wrappers.get(tag);
   if (!wrapper) {
     wrapper = function CustomTag(props) {
-      const { customComponents, animateText } = useSettings();
+      const { customComponents, animateText, animation, css, ms } = useSettings();
+      // Decided once: to add or remove the span later would mount the app's component again.
+      const [wrapped] = useState(!!animation && !FIXED.has(tag));
+      const [fresh, setFresh] = useState(wrapped);
+      const [own] = useState(() => ({ animates: false }));
+      const ownAnimateText = useMemo(() => (children: ReactNode) => { own.animates = true; return animateText(children); }, [own, animateText]);
+      useEffect(() => {
+        if (!fresh) return;
+        const timer = setTimeout(() => setFresh(false), ms + 50);
+        return () => clearTimeout(timer);
+      }, [fresh, ms]);
       const custom = customComponents[tag];
       if (!custom) return props.children ?? null;
-      const all = { ...props, animateText };
+      const all = { ...props, animateText: ownAnimateText };
       // Called, not created: a function written inline is new on each render, and React would mount it again.
-      if (typeof custom === "function" && !custom.prototype?.isReactComponent) return (custom as (p: any) => ReactNode)(all);
-      return createElement(custom as ComponentType<any>, all);
+      let out: ReactNode = typeof custom === "function" && !custom.prototype?.isReactComponent ? (custom as (p: any) => ReactNode)(all) : createElement(custom as ComponentType<any>, all);
+      if (!wrapped) return out;
+      if (typeof out === "string" || typeof out === "number") out = animateText(out);
+      const on = fresh && !!animation && !own.animates;
+      // A class or memo component calls `animateText` after this render. The ref runs then, before the page is painted.
+      return <span ref={() => { if (on && own.animates) setFresh(false); }} className={on ? "ft-custom ft-new" : "ft-custom"} style={on ? { "--ft-animation": css.animation } as CSSProperties : undefined}>{out}</span>;
     };
     wrappers.set(tag, wrapper);
   }

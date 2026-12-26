@@ -97,12 +97,38 @@ describe("custom components", () => {
     class Old extends Component<any> { render() { return <u>{this.props.v}</u>; } }
     const custom = { old: Old, card: memo(({ v }: any) => <s>{v}</s>) };
     show(<Markdown content={'A <old v="1" /> then <card v="2"/> end. <card v="3'} customComponents={custom} />);
-    expect(el.textContent).toBe("A 1 then 2 end."); expect(el.querySelector("u")!.parentElement!.tagName).toBe("P");
+    expect(el.textContent).toBe("A 1 then 2 end."); expect(el.querySelector("u")!.closest("p")).not.toBeNull();
   });
   it("gives the text to the component, with animateText", () => {
     show(<Markdown content="<note>some text</note>" customComponents={{ note: ({ children, animateText }: any) => <em data-raw={String(children)}>{animateText(children)}</em> }} />);
     expect(el.querySelector("em")!.dataset.raw).toBe("some text"); expect(animated()).toEqual(["some", "text"]);
     wait(1100); expect(animated()).toEqual([]); expect(el.textContent).toBe("some text");
+  });
+});
+
+describe("custom components appear with the animation", () => {
+  const fresh = () => el.querySelectorAll(".ft-new").length;
+  const card = ({ v }: any) => <s>{v}</s>;
+  it("once, in a paragraph and on its own, and keeps the element after it", () => {
+    show(<Markdown content={'A <card v="1"></card>\n\n<card v="2"></card>\n\nend'} customComponents={{ card }} />);
+    expect(fresh()).toBe(2); const s = el.querySelector("s");
+    wait(1100); expect(fresh()).toBe(0); expect(el.querySelector("s")).toBe(s);
+    show(<Markdown content={'A <card v="1"></card>\n\n<card v="2"></card>\n\nend and more'} customComponents={{ card }} />); expect(fresh()).toBe(0);
+    show(<Markdown content={'A <card v="1"></card>\n\n<card v="2"></card>\n\nend and more'} customComponents={{ card }} animation={null} />); expect(el.querySelector("s")).toBe(s);
+  });
+  it("not twice, when a function, memo or class component uses animateText", () => {
+    class Old extends Component<any> { render() { return <u>{this.props.animateText(this.props.children)}</u>; } }
+    const fn = ({ children, animateText }: any) => <i>{animateText(children)}</i>;
+    show(<Markdown content="<fn>a</fn> <me>b</me> <old>c</old>" customComponents={{ fn, me: memo(fn), old: Old }} />);
+    expect(fresh()).toBe(0); expect(animated()).toEqual(["a", "b", "c"]);
+  });
+  it("also when it gives only text, and not without an animation", () => {
+    show(<Markdown content="Now <price></price>" customComponents={{ price: () => "$5 each" }} />); expect(animated()).toEqual(["Now", "$5", "each"]);
+    show(<Markdown key={2} content='<card v="1"></card>' customComponents={{ card }} animation={null} />); expect(el.innerHTML).toBe("<p><s>1</s></p>");
+  });
+  it("without a span between table and list parts", () => {
+    show(<Markdown content={"- a\n\n| x |\n|---|\n| y |"} customComponents={{ li: ({ children }: any) => <li>{children}</li>, td: ({ children }: any) => <td>{children}</td> }} />);
+    expect(el.querySelector("ul > li")).not.toBeNull(); expect(el.querySelector("tr > td")).not.toBeNull();
   });
 });
 

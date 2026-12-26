@@ -161,6 +161,14 @@
 .ft-nowrap {
   white-space: nowrap;
 }
+/* Around the app's own component. It has no box, so the component keeps its layout.
+   :where() lets an animation of the component itself win. */
+.ft-custom {
+  display: contents;
+}
+:where(.ft-new) > * {
+  animation: var(--ft-animation);
+}
 .ft-image {
   width: auto;
   max-width: 100%;
@@ -268,7 +276,8 @@
   .ft-word,
   .ft-line,
   .ft-fade,
-  .ft-item {
+  .ft-item,
+  .ft-new > * {
     animation: none !important;
   }
 }

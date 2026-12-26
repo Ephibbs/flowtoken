@@ -1,0 +1,13 @@
+import { chromium } from "playwright";
+import fs from "node:fs";
+import { bundle, here } from "./build.mjs";
+const js = (await bundle("bugs.jsx", "development")).outputFiles[0].text;
+const browser = await chromium.launch(), page = await browser.newPage({ reducedMotion: "reduce" }), seen = new Map();
+page.on("console", (m) => { if (m.type() === "error") { const k = m.text().replace(/\s+/g, " ").slice(0, 230); seen.set(k, (seen.get(k) || 0) + 1); } });
+await page.setContent(`<style>${fs.readFileSync(here + "/node_modules/flowtoken/dist/styles.css", "utf8")}</style>`);
+await page.addScriptTag({ content: js, type: "module" }); await page.waitForFunction("window.run");
+const out = await page.evaluate(() => window.run());
+for (const [k, v] of Object.entries(out)) console.log(`${k}: ${v}`);
+console.log("\nReact errors:"); for (const [k, n] of seen) console.log(n, k);
+fs.writeFileSync(here + "/results/bugs.json", JSON.stringify({ ...out, reactErrors: [...seen] }, null, 1));
+await browser.close();

@@ -1,0 +1,67 @@
+{
+ "flowtoken 1.0.40": {
+  "minKB": 2098,
+  "gzipKB": 646,
+  "top": [
+   "highlight.js 997",
+   "refractor 589",
+   "parse5 141",
+   "react-syntax-highlighter 93",
+   "entities 33",
+   "micromark-core-commonmark 28",
+   "property-information 28"
+  ]
+ },
+ "streamdown": {
+  "minKB": 646,
+  "gzipKB": 199,
+  "top": [
+   "parse5 140",
+   "streamdown 108",
+   "marked 66",
+   "rehype-harden 52",
+   "entities 33",
+   "tailwind-merge 31",
+   "remend 29"
+  ]
+ },
+ "react-markdown + gfm": {
+  "minKB": 167,
+  "gzipKB": 51,
+  "top": [
+   "micromark-core-commonmark 27",
+   "property-information 18",
+   "mdast-util-to-markdown 18",
+   "mdast-util-from-markdown 11",
+   "mdast-util-to-hast 11",
+   "micromark 9",
+   "hast-util-to-jsx-runtime 6"
+  ]
+ },
+ "prototype": {
+  "minKB": 242,
+  "gzipKB": 75,
+  "top": [
+   "marked 40",
+   "micromark-core-commonmark 27",
+   "property-information 19",
+   "mdast-util-to-markdown 18",
+   "react-syntax-highlighter 12",
+   "mdast-util-from-markdown 11",
+   "refractor 11"
+  ]
+ },
+ "prototype + sanitized HTML": {
+  "minKB": 433,
+  "gzipKB": 126,
+  "top": [
+   "parse5 140",
+   "marked 40",
+   "entities 33",
+   "micromark-core-commonmark 27",
+   "property-information 19",
+   "mdast-util-to-markdown 18",
+   "react-syntax-highlighter 12"
+  ]
+ }
+}

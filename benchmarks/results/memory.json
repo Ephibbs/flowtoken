@@ -1,0 +1,158 @@
+{
+ "npm-diff": {
+  "heapMB": 19.7,
+  "heapMBRuns": [
+   19.6,
+   19.7,
+   19.7
+  ],
+  "processMB": 466,
+  "processMBRuns": [
+   467,
+   453,
+   466
+  ],
+  "domNodes": 41070,
+  "domNodesRuns": [
+   41070,
+   41070,
+   41070
+  ],
+  "allocatedPerAnswerMB": 4180,
+  "allocatedPerAnswerMBRuns": [
+   4188,
+   4180,
+   4160
+  ]
+ },
+ "npm-word": {
+  "heapMB": 21.1,
+  "heapMBRuns": [
+   21.1,
+   21.1,
+   21.2
+  ],
+  "processMB": 557,
+  "processMBRuns": [
+   557,
+   570,
+   541
+  ],
+  "domNodes": 52330,
+  "domNodesRuns": [
+   52330,
+   52330,
+   52330
+  ],
+  "allocatedPerAnswerMB": 4196,
+  "allocatedPerAnswerMBRuns": [
+   4196,
+   4194,
+   4206
+  ]
+ },
+ "npm-diff, null when done": {
+  "heapMB": 10.1,
+  "heapMBRuns": [
+   10.1,
+   10.1,
+   10.2
+  ],
+  "processMB": 227,
+  "processMBRuns": [
+   228,
+   227,
+   227
+  ],
+  "domNodes": 28800,
+  "domNodesRuns": [
+   28800,
+   28800,
+   28800
+  ],
+  "allocatedPerAnswerMB": 4176,
+  "allocatedPerAnswerMBRuns": [
+   4176,
+   4174,
+   4192
+  ]
+ },
+ "react-markdown": {
+  "heapMB": 3.1,
+  "heapMBRuns": [
+   3.1,
+   3.1,
+   3.1
+  ],
+  "processMB": 79,
+  "processMBRuns": [
+   79,
+   85,
+   79
+  ],
+  "domNodes": 3600,
+  "domNodesRuns": [
+   3600,
+   3600,
+   3600
+  ],
+  "allocatedPerAnswerMB": 2972,
+  "allocatedPerAnswerMBRuns": [
+   2975,
+   2972,
+   2967
+  ]
+ },
+ "streamdown": {
+  "heapMB": 19,
+  "heapMBRuns": [
+   19,
+   19,
+   19
+  ],
+  "processMB": 149,
+  "processMBRuns": [
+   149,
+   149,
+   149
+  ],
+  "domNodes": 18360,
+  "domNodesRuns": [
+   18360,
+   18360,
+   18360
+  ],
+  "allocatedPerAnswerMB": 473,
+  "allocatedPerAnswerMBRuns": [
+   472,
+   473,
+   482
+  ]
+ },
+ "prototype": {
+  "heapMB": 14,
+  "heapMBRuns": [
+   14,
+   14,
+   14
+  ],
+  "processMB": 157,
+  "processMBRuns": [
+   152,
+   157,
+   157
+  ],
+  "domNodes": 16680,
+  "domNodesRuns": [
+   16680,
+   16680,
+   16680
+  ],
+  "allocatedPerAnswerMB": 460,
+  "allocatedPerAnswerMBRuns": [
+   462,
+   457,
+   460
+  ]
+ }
+}

@@ -50,3 +50,5 @@ window.realtime = async (name, start, seconds, perSecond) => {
   }
   return gaps;
 };
+// Show the message that was just streamed in another way, such as with animations off.
+window.finish = (name, chars) => flushSync(() => window.held.root.render(V[name](doc(chars))));

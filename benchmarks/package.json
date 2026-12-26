@@ -5,7 +5,7 @@
   "scripts": {
     "size": "node size.mjs",
     "stream": "node stream.mjs",
-    "bugs": "node bugs.mjs"
+    "memory": "node memory.mjs", "bugs": "node bugs.mjs"
   },
   "dependencies": {
     "esbuild": "^0.25.0",

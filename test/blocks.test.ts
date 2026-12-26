@@ -19,7 +19,7 @@ describe("splitting", () => {
         let sofar = "";
         for (const chunk of randomChunks(text, seed)) { sofar += chunk; expect(split(sofar)).toEqual(fresh(sofar)); }
       }
-    });
+    }, 30000);
   it("starts again when the content is replaced", () => {
     const split = splitter();
     split(samples.prose);

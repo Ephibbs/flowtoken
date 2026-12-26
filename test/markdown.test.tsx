@@ -63,6 +63,10 @@ describe("streaming", () => {
     for (let i = 1; i <= text.length; i++) { show(<Markdown content={text.slice(0, i)} />); expect(el.textContent, text.slice(0, i)).not.toMatch(/\*|\]|`|https|\($/); }
     expect(el.textContent).toBe("Use strong words and a link with inline code here.");
   });
+  it("shows the underline of a space together with its word", () => {
+    show(<Markdown content="Go [to the docs](https://example.com) now" />); expect(animated()).toEqual(["Go", "to", " the", " docs", "now"]);
+    expect(el.textContent).toBe("Go to the docs now");
+  });
   it("animates letters, the old diff mode, and code by line", () => {
     show(<Markdown content="ab c" sep="char" />); expect(animated()).toEqual(["a", "b", "c"]);
     show(<Markdown key={2} content="ab c" sep="diff" />); expect(animated()).toEqual(["ab", "c"]);

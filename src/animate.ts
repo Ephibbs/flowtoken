@@ -16,6 +16,8 @@ export interface AnimateOptions {
 }
 
 const FADES = new Set(["li", "tr", "hr"]);
+/** Their line also goes under the spaces, so a space has to appear with its word. */
+const LINED = new Set(["a", "del", "ins", "u", "s"]);
 const BLOCKS = new Set("p h1 h2 h3 h4 h5 h6 ul ol li table thead tbody tr td th blockquote pre hr div section details summary br dl dt dd".split(" "));
 const text = (value: string): Text => ({ type: "text", value });
 const span = (className: string[], children: ElementContent[]): Element => ({ type: "element", tagName: "span", properties: { className }, children });
@@ -41,13 +43,14 @@ export function animate(options: AnimateOptions) {
   const { sep, box, style, customTags, settled, count } = options;
   const isNew = () => count.n++ >= settled;
 
-  const words = (value: string, freeStart: boolean, freeEnd: boolean): ElementContent[] => {
+  const words = (value: string, freeStart: boolean, freeEnd: boolean, lined: boolean): ElementContent[] => {
+    let held = "";
     const parts = splitText(value, sep);
     const out: ElementContent[] = [];
     const plain = (v: string) => { const last = out[out.length - 1]; if (last?.type === "text") last.value += v; else out.push(text(v)); };
     const space = (i: number, edge: boolean) => (i < 0 || i >= parts.length ? edge : /^\s/.test(parts[i]));
     for (let i = 0; i < parts.length; i++) {
-      if (/^\s/.test(parts[i])) { plain(parts[i]); continue; }
+      if (/^\s/.test(parts[i])) { if (lined && !box) held = parts[i]; else plain(parts[i]); continue; }
       if (box && sep === "char") {
         // Letters in boxes would let a line break inside a word, so the word gets a box also.
         const letters: ElementContent[] = [];
@@ -59,10 +62,12 @@ export function animate(options: AnimateOptions) {
         else plain(letters.map((l) => (l as Text).value).join(""));
         continue;
       }
-      if (!isNew()) { plain(parts[i]); continue; }
+      if (!isNew()) { plain(held + parts[i]); held = ""; continue; }
       // A box beside other text without a space would add a place where the line can break.
-      out.push(span(box && space(i - 1, freeStart) && space(i + 1, freeEnd) ? ["ft-word", "ft-box"] : ["ft-word"], [text(parts[i])]));
+      out.push(span(box && space(i - 1, freeStart) && space(i + 1, freeEnd) ? ["ft-word", "ft-box"] : ["ft-word"], [text(held + parts[i])]));
+      held = "";
     }
+    if (held) plain(held);
     return out;
   };
 
@@ -86,12 +91,12 @@ export function animate(options: AnimateOptions) {
     });
   };
 
-  const walk = (node: Root | Element, freeStart: boolean, freeEnd: boolean, root: boolean, raw: boolean) => {
+  const walk = (node: Root | Element, freeStart: boolean, freeEnd: boolean, root: boolean, raw: boolean, lined = false) => {
     const siblings = node.children as RootContent[];
     const next = siblings.flatMap((child, i): RootContent[] => {
       const start = edge(siblings[i - 1], true, freeStart);
       const end = edge(siblings[i + 1], false, freeEnd);
-      if (child.type === "text") return raw || !child.value.trim() ? [child] : words(child.value, start, end);
+      if (child.type === "text") return raw || !child.value.trim() ? [child] : words(child.value, start, end, lined);
       if (child.type !== "element") return [child];
       const custom = customTags.has(child.tagName);
       if (root && !custom) child.properties = { ...child.properties, style: child.properties.style ? `${child.properties.style};${style}` : style };
@@ -101,7 +106,7 @@ export function animate(options: AnimateOptions) {
       else {
         if (FADES.has(child.tagName) && isNew()) addClass(child, "ft-fade");
         const block = BLOCKS.has(child.tagName);
-        walk(child, block || start, block || end, false, false);
+        walk(child, block || start, block || end, false, false, lined || LINED.has(child.tagName));
       }
       return [child];
     });

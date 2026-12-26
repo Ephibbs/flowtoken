@@ -166,16 +166,18 @@ const customComponents = {
 
 HTML that formats text is shown, such as `<br>`, `<sub>`, `<details>` and tables. All other tags are removed, and so are attributes like `style` and `class`. To allow a tag, such as `iframe`, give it a component and check its `src` there.
 
-## Moving from 1.x
+## Upgrading from 1.x
 
-1. If you show code, add `plugins={[code]}`.
+The props keep their names, and `flowtoken/dist/styles.css` still works. Check these:
+
+1. If you show code, add `plugins={[code]}`. Without it, code has no highlighting.
 2. If your model writes HTML, check the tags you need. Unsafe ones now need a component.
 3. If a custom component faded in by itself, use `animateText` in it.
-4. Remove `sep="diff"`. It works as `"word"`.
-5. The Tailwind classes for `pre` are not needed.
-6. If you `require` FlowToken in Node, use Node 20.19, 22.12 or later.
-
-`flowtoken/dist/styles.css` still works.
+4. Replace `sep="diff"` with `"word"`. Both now do the same.
+5. If your CSS styles the code block, update it: the markup and classes are new. The Tailwind classes for `pre` are not needed.
+6. Use React 18 or later. If you `require` FlowToken in Node, use Node 20.19, 22.12 or later. Tools that only load CommonJS, such as some Jest setups, need to transform the package.
+7. Import only from `flowtoken`, `flowtoken/code` and `flowtoken/math`. Other files, such as `flowtoken/dist/components/SplitText`, can no longer be imported.
+8. In TypeScript, `sep` is `"word" | "char" | "diff"`. A variable of type `string` gives an error.
 
 ## Contributing
 

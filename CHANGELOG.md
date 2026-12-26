@@ -14,6 +14,8 @@ The core is new. Only the part of the message that is still growing renders agai
 - `sep="diff"` works as `sep="word"`. Whole words animate, and `"word"` is the default.
 - A custom component is no longer put in an animated span. Use `animateText` in the component for that.
 - The code block has new markup and CSS classes. It does not need Tailwind.
+- Only `flowtoken`, `flowtoken/code`, `flowtoken/math` and the stylesheet can be imported. Other files in `flowtoken/dist` are private.
+- The type of `sep` is `"word" | "char" | "diff"`, not `string`.
 - The license is MIT in all places.
 
 ### Added

@@ -17,10 +17,10 @@ Object.assign(window, {
     const spans = m.el.querySelectorAll(".ft-word").length; m.el.getAnimations({ subtree: true }).forEach((a) => a.finish()); const streamed = lines(m.el); m.show(<Markdown content={s} animation={null} />); const plain = lines(m.el); m.end();
     return { same: streamed === plain, spans, streamed, plain };
   },
-  async restarts(inline: boolean) {
-    const m = mount(400), fixed = { note: () => null }; let n = 0; const at = (s: string) => <Markdown content={s} animationDuration="0.05s" customComponents={inline ? { note: () => null } : fixed} />;
-    m.show(at("First words\n\nSecond")); await frame(); await frame(); m.el.addEventListener("animationstart", (e) => { if ((e.target as Element).textContent !== "word") n++; });
-    let s = "First words\n\nSecond"; for (let i = 0; i < 12; i++) { s += " word"; m.show(at(s)); await frame(); await frame(); if (i === 6) await new Promise((r) => setTimeout(r, 200)); } m.end(); return n;
+  async starts(inline: boolean) {
+    const m = mount(400), fixed = { note: () => null }, starts: string[] = []; const at = (s: string) => <Markdown content={s} animationDuration="0.05s" customComponents={inline ? { note: () => null } : fixed} />;
+    m.el.addEventListener("animationstart", (e) => { const word = (e.target as Element).textContent!; if (word !== "word") starts.push(word); }); m.show(at("First words\n\nSecond")); await frame(); await frame();
+    let s = "First words\n\nSecond"; for (let i = 0; i < 12; i++) { s += " word"; m.show(at(s)); await frame(); await frame(); if (i === 6) await new Promise((r) => setTimeout(r, 200)); } m.end(); return starts;
   },
   async custom(name: string) {
     const parts = { card: ({ children }: any) => <div className="card" style={{ border: "1px solid", margin: 10 }}>{children}</div>, spin: () => <div className="spin">x</div>, chip: () => <b className="chip">chip</b> };

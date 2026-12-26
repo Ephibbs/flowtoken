@@ -28,7 +28,7 @@ it("breaks lines at the same places as plain text, for each animation", async ()
     expect(r.streamed, `${name} by ${sep}`).toBe(r.plain);
   }
 }, 60000);
-it("does not start a finished animation again", async () => { expect(await run("restarts", false)).toBe(0); expect(await run("restarts", true)).toBe(0); });
+it("does not start a finished animation again", async () => { for (const inline of [false, true]) expect(await run("starts", inline)).toEqual(["First", "words", "Second"]); });
 it("animates a custom component once, and leaves its layout and its own animation alone", async () => {
   for (const name of ["fadeIn", "slideUp"]) {
     const r = await run("custom", name);

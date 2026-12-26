@@ -169,6 +169,10 @@ describe("plugins", () => {
       expect(el.querySelector(".token"), l).not.toBeNull();
     }
   });
+  it("knows the languages that 1.x users expect", () => {
+    const samples = { dockerfile: "FROM node:22", docker: "RUN ls", powershell: "Get-Item $a", toml: "a = 1", dart: "final a = 1;", scala: "val a = 1", graphql: "query { a }", elixir: "def a, do: 1", haskell: "a = 1", hs: "a = 1", nginx: "listen 80;" };
+    for (const [l, text] of Object.entries(samples)) { show(<Markdown key={l} content={`\`\`\`${l}\n${text}\n\`\`\``} />); expect(el.querySelector(".token"), l).not.toBeNull(); expect(el.querySelector("code")!.textContent).toBe(text + "\n"); }
+  });
   it("leaves an unknown language as text", () => { show(<Markdown content={"```nope\na < b\n```"} plugins={[code]} />); expect(el.querySelector("code")!.textContent).toBe("a < b\n"); });
   it("shows math, also in a message with HTML", () => {
     show(<Markdown content={"Euler $e^{ix}$ <b>b</b>\n\n$$\na\n\nb\n$$"} plugins={[math]} />);

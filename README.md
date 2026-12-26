@@ -94,13 +94,13 @@ People who ask their system for reduced motion see the text without animation.
 
 ## Code
 
-Code is highlighted, in 38 common languages and in JSX and TSX. For more, use Prism's through refractor:
+Code is highlighted, in 47 common languages and in JSX and TSX. For more, use Prism's through refractor:
 
 ```jsx
 import { refractor } from "flowtoken/code";
-import haskell from "refractor/haskell";
+import zig from "refractor/zig";
 
-refractor.register(haskell);
+refractor.register(zig);
 ```
 
 The colours follow the `color-scheme` of your page. Change them with CSS variables on any parent:
@@ -119,7 +119,7 @@ The colours follow the `color-scheme` of your page. Change them with CSS variabl
 }
 ```
 
-If you never show code, import from `flowtoken/core`. It is the same component without highlighting, 68 KB gzipped instead of 102 KB.
+If you never show code, import from `flowtoken/core`. It is the same component without highlighting, 68 KB gzipped instead of 108 KB.
 
 ## Math
 

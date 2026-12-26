@@ -2,13 +2,13 @@
 
 ## 2.0.0
 
-The download is 102 KB gzipped, from 646 KB. Without code highlighting, from `flowtoken/core`, it is 68 KB.
+The download is 108 KB gzipped, from 646 KB. Without code highlighting, from `flowtoken/core`, it is 68 KB.
 
 The core is new. Only the part of the message that is still growing renders again, so a long answer stays as fast as a short one.
 
 ### Changed (breaking)
 
-- Code is highlighted with Prism instead of highlight.js: 38 common languages, JSX and TSX, and new colours. Add others with `refractor.register` from `flowtoken/code`.
+- Code is highlighted with Prism instead of highlight.js: 47 common languages, JSX and TSX, and new colours. Add others with `refractor.register` from `flowtoken/code`.
 - Only HTML that formats text is shown, such as `<br>`, `<sub>`, `<details>` and tables. Tags like `style`, `iframe` and `form` are removed, and so are the attributes `style`, `class` and event handlers. To allow a tag, give it a component in `customComponents`.
 - The package is ESM only and needs React 18 or later.
 - `sep="diff"` works as `sep="word"`. Whole words animate, and `"word"` is the default.

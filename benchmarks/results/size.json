@@ -39,10 +39,10 @@
   ]
  },
  "flowtoken 2": {
-  "minKB": 307,
-  "gzipKB": 102,
+  "minKB": 323,
+  "gzipKB": 108,
   "top": [
-   "refractor 92",
+   "refractor 108",
    "remend 28",
    "micromark-core-commonmark 27",
    "property-information 18",
@@ -65,11 +65,11 @@
   ]
  },
  "flowtoken 2 + math": {
-  "minKB": 587,
-  "gzipKB": 184,
+  "minKB": 603,
+  "gzipKB": 189,
   "top": [
    "katex 268",
-   "refractor 92",
+   "refractor 108",
    "remend 28",
    "micromark-core-commonmark 27",
    "property-information 18",

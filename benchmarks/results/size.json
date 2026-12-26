@@ -39,7 +39,7 @@
   ]
  },
  "flowtoken 2": {
-  "minKB": 323,
+  "minKB": 324,
   "gzipKB": 108,
   "top": [
    "refractor 108",
@@ -52,7 +52,7 @@
   ]
  },
  "flowtoken 2 core": {
-  "minKB": 207,
+  "minKB": 208,
   "gzipKB": 68,
   "top": [
    "remend 28",
@@ -65,7 +65,7 @@
   ]
  },
  "flowtoken 2 + math": {
-  "minKB": 603,
+  "minKB": 604,
   "gzipKB": 189,
   "top": [
    "katex 268",

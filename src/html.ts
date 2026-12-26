@@ -51,6 +51,18 @@ function attributes(source: string, tag: string, own: boolean): Properties {
   return out;
 }
 
+declare const process: { env: { NODE_ENV?: string } };
+let dev = false;
+// Bundlers replace this. In a browser without one, `process` does not exist.
+try { dev = process.env.NODE_ENV !== "production"; } catch {}
+const warned = new Set<string>();
+/** In development, says once for each tag why it is not on the page. */
+function warnRemoved(tag: string) {
+  if (!dev || warned.has(tag)) return;
+  warned.add(tag);
+  console.warn(`FlowToken removed the HTML tag <${tag}> from a message. To show it, give it a component: customComponents={{ ${/^[a-z]\w*$/.test(tag) ? tag : JSON.stringify(tag)}: YourComponent }}. If it is meant as text, put it in backticks.`);
+}
+
 /**
  * Turns the HTML in a message into elements. It makes only the tags in SAFE and those of the app, so whatever the model
  * writes, nothing else can come out: React builds the page from these elements, never from the HTML itself.
@@ -85,6 +97,7 @@ export function parseHtml(customTags: string[]) {
         const name = match[2].toLowerCase(), closes = !!match[1];
         const custom = own.has(name);
         if (hidden) { if (closes && name === hidden) hidden = null; continue; }
+        if (!closes && !custom && !SAFE.has(name)) warnRemoved(name);
         if (HIDDEN.has(name) && !custom) { if (!closes) hidden = name; continue; }
         if (!custom && (!SAFE.has(name) || (inText && NOT_IN_TEXT.has(name)))) continue;
         if (closes) {

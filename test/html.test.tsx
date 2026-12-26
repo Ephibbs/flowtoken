@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { AnimatedMarkdown as Markdown } from "../src/index.js";
 import { safeUrl } from "../src/html.js";
 
@@ -31,6 +31,20 @@ it("gives a component the same attributes as a full HTML parser", () => {
   const text = `<card a="1" b='two "x"' c=three d data-id="7" class="p q" title="a &amp; b" colspan="2" disabled cityName="L" href="/x" emoji="🌊">in</card>`;
   const read = (render: (t: string, c: object) => string) => { let seen: any; render(text, { card: ({ node, animateText, ...props }: any) => { seen = props; return null; } }); return seen; };
   expect(read(ours)).toEqual(read(full));
+});
+
+it("says once in development which tag it removed, and only for those", async () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    const text = 'a <blink>b</blink> <my-tag>c</my-tag> <b style="color:red">d</b> <card></card> <br> `<marquee>` <unfini';
+    ours(text, { card: () => null }); ours(text, { card: () => null });
+    expect(warn.mock.calls.map(([m]) => /<([\w-]+)>/.exec(m)![1])).toEqual(["blink", "my-tag"]);
+    expect(warn.mock.calls[1][0]).toContain('{ "my-tag": YourComponent }');
+    warn.mockClear(); vi.resetModules(); vi.stubEnv("NODE_ENV", "production");
+    const { parseHtml } = await import("../src/html.js");
+    parseHtml([])()({ type: "root", children: [{ type: "raw", value: "<blink>" } as any] });
+    expect(warn).not.toHaveBeenCalled();
+  } finally { vi.unstubAllEnvs(); warn.mockRestore(); }
 });
 
 it("decides on addresses like react-markdown", () => {

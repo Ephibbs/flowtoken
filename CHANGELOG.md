@@ -10,7 +10,7 @@ The core is new. Only the part of the message that is still growing renders agai
 
 - Code is highlighted with Prism instead of highlight.js: 47 common languages, JSX and TSX, and new colours. Add others with `refractor.register` from `flowtoken/code`.
 - Only HTML that formats text is shown, such as `<br>`, `<sub>`, `<details>` and tables. Tags like `style`, `iframe` and `form` are removed, and so are the attributes `style`, `class` and event handlers. To allow a tag, give it a component in `customComponents`.
-- The package is ESM only and needs React 18 or later.
+- The package itself is ESM only. 1.x already needed React 18 and ES modules through `react-markdown`, so most setups stay the same.
 - `sep="diff"` works as `sep="word"`. Whole words animate, and `"word"` is the default.
 - Every custom component animates once when it appears, also outside a paragraph. The span around it no longer changes its layout. A component that uses `animateText` animates only that text.
 - The code block has new markup and CSS classes. It does not need Tailwind.
@@ -21,6 +21,7 @@ The core is new. Only the part of the message that is still growing renders agai
 ### Added
 
 - `flowtoken/core`, the component without highlighting.
+- A console warning in development that names each HTML tag that was removed.
 - `flowtoken/math` for KaTeX.
 - Unfinished markdown stays hidden while it streams.
 - CSS variables for the code theme, in light and dark.

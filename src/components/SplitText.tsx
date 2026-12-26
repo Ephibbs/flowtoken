@@ -8,6 +8,11 @@ interface TokenWithSource {
 type TokenType = string | TokenWithSource | ReactElement;
 
 const TokenizedText = ({ input, sep, animation, animationDuration, animationTimingFunction, animationIterationCount }: any) => {
+    // Early return for no animation case
+    if (animation === 'none' || !animation) {
+        return <>{input}</>;
+    }
+
     // Track previous input to detect changes
     const prevInputRef = useRef<string>('');
     // Track tokens with their source for proper keying in diff mode
@@ -87,6 +92,16 @@ const TokenizedText = ({ input, sep, animation, animationDuration, animationTimi
     const isTokenWithSource = (token: TokenType): token is TokenWithSource => {
         return token !== null && typeof token === 'object' && 'text' in token && 'source' in token;
     };
+    
+    // Apply animation style only once instead of creating it repeatedly
+    const animationStyle = React.useMemo(() => ({
+        animationName: animation,
+        animationDuration,
+        animationTimingFunction, 
+        animationIterationCount,
+        whiteSpace: 'pre-wrap',
+        display: 'inline-block',
+    }), [animation, animationDuration, animationTimingFunction, animationIterationCount]);
 
     return (
         <>
@@ -108,14 +123,7 @@ const TokenizedText = ({ input, sep, animation, animationDuration, animationTimi
                 }
                 
                 return (
-                    <span key={key} style={{
-                        animationName: animation,
-                        animationDuration,
-                        animationTimingFunction, 
-                        animationIterationCount,
-                        whiteSpace: 'pre-wrap',
-                        display: 'inline-block',
-                    }}>
+                    <span key={key} style={animationStyle}>
                         {text}
                     </span>
                 );
@@ -124,4 +132,4 @@ const TokenizedText = ({ input, sep, animation, animationDuration, animationTimi
     );
 };
 
-export default TokenizedText;
+export default React.memo(TokenizedText); // Memoize the entire component to prevent unnecessary rerenders

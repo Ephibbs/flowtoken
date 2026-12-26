@@ -35,10 +35,7 @@ Give `content` the whole text so far each time, not only the new part.
 import { useState } from "react";
 import { useChat } from "@ai-sdk/react";
 import { AnimatedMarkdown } from "flowtoken";
-import { code } from "flowtoken/code";
 import "flowtoken/styles.css";
-
-const plugins = [code];
 
 export default function Chat() {
   const [input, setInput] = useState("");
@@ -52,7 +49,7 @@ export default function Chat() {
         return message.role === "user" ? (
           <p key={message.id}>{text}</p>
         ) : (
-          <AnimatedMarkdown key={message.id} content={text} animation={streaming ? "fadeIn" : null} plugins={plugins} />
+          <AnimatedMarkdown key={message.id} content={text} animation={streaming ? "fadeIn" : null} />
         );
       })}
       <form onSubmit={(e) => { e.preventDefault(); sendMessage({ text: input }); setInput(""); }}>
@@ -74,7 +71,7 @@ Keep the `key` the same while a message streams. A new key starts all of its ani
 | `animationDuration` | `"1s"` | |
 | `animationTimingFunction` | `"ease-in-out"` | |
 | `sep` | `"word"` | What animates: `"word"` or `"char"` |
-| `plugins` | `[]` | `code` and `math`, see below |
+| `plugins` | `[]` | `math`, see below |
 | `customComponents` | `{}` | Components for your own tags |
 | `codeStyle` | | A Prism or highlight.js theme object |
 | `imgHeight` | `"20rem"` | Height of images |
@@ -97,15 +94,7 @@ People who ask their system for reduced motion see the text without animation.
 
 ## Code
 
-Highlighting is a separate import, so it only adds to your bundle when you use it.
-
-```jsx
-import { code } from "flowtoken/code";
-
-<AnimatedMarkdown content={text} plugins={[code]} />
-```
-
-It knows 38 common languages, with JSX and TSX. For more, use Prism's through refractor:
+Code is highlighted, in 38 common languages and in JSX and TSX. For more, use Prism's through refractor:
 
 ```jsx
 import { refractor } from "flowtoken/code";
@@ -129,6 +118,8 @@ The colours follow the `color-scheme` of your page. Change them with CSS variabl
   --ft-code-punctuation: #aaa;
 }
 ```
+
+If you never show code, import from `flowtoken/core`. It is the same component without highlighting, 68 KB gzipped instead of 102 KB.
 
 ## Math
 
@@ -172,13 +163,13 @@ HTML that formats text is shown, such as `<br>`, `<sub>`, `<details>` and tables
 
 The props keep their names, and `flowtoken/dist/styles.css` still works. Check these:
 
-1. If you show code, add `plugins={[code]}`. Without it, code has no highlighting.
+1. Code is highlighted as before, with new colours. Less common languages now need `refractor.register`, see [Code](#code).
 2. If your model writes HTML, check the tags you need. Unsafe ones now need a component.
 3. Custom components that stand on their own, outside a paragraph, now animate also.
 4. Replace `sep="diff"` with `"word"`. Both now do the same.
 5. If your CSS styles the code block, update it: the markup and classes are new. The Tailwind classes for `pre` are not needed.
 6. Use React 18 or later. If you `require` FlowToken in Node, use Node 20.19, 22.12 or later. Tools that only load CommonJS, such as some Jest setups, need to transform the package.
-7. Import only from `flowtoken`, `flowtoken/code` and `flowtoken/math`. Other files, such as `flowtoken/dist/components/SplitText`, can no longer be imported.
+7. Import only from `flowtoken`, `flowtoken/core`, `flowtoken/code` and `flowtoken/math`. Other files, such as `flowtoken/dist/components/SplitText`, can no longer be imported.
 8. In TypeScript, `sep` is `"word" | "char" | "diff"`. A variable of type `string` gives an error.
 
 ## Contributing

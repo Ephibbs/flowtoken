@@ -39,6 +39,19 @@
   ]
  },
  "flowtoken 2": {
+  "minKB": 307,
+  "gzipKB": 102,
+  "top": [
+   "refractor 92",
+   "remend 28",
+   "micromark-core-commonmark 27",
+   "property-information 18",
+   "mdast-util-to-markdown 18",
+   "own code 16",
+   "mdast-util-from-markdown 11"
+  ]
+ },
+ "flowtoken 2 core": {
   "minKB": 207,
   "gzipKB": 68,
   "top": [
@@ -51,20 +64,7 @@
    "mdast-util-to-hast 11"
   ]
  },
- "flowtoken 2 + code": {
-  "minKB": 307,
-  "gzipKB": 102,
-  "top": [
-   "refractor 92",
-   "remend 28",
-   "micromark-core-commonmark 27",
-   "property-information 18",
-   "mdast-util-to-markdown 18",
-   "own code 15",
-   "mdast-util-from-markdown 11"
-  ]
- },
- "flowtoken 2 + code + math": {
+ "flowtoken 2 + math": {
   "minKB": 587,
   "gzipKB": 184,
   "top": [

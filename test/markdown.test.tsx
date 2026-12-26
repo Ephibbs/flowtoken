@@ -7,6 +7,7 @@ import remarkGfm from "remark-gfm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AnimatedMarkdown as Markdown } from "../src/index.js";
 import { code } from "../src/code.js";
+import { AnimatedMarkdown as Core } from "../src/core.js";
 import { createMath, math } from "../src/math.js";
 import { randomChunks, samples } from "./sample.js";
 
@@ -26,8 +27,8 @@ describe("streaming", () => {
   for (const [name, text] of Object.entries(samples).filter(([k]) => !["html", "tricky"].includes(k)))
     it(`ends as the same page that react-markdown makes: ${name}`, () => {
       let sofar = "";
-      for (const chunk of randomChunks(text, 5, 9)) { sofar += chunk; show(<Markdown content={sofar} />); }
-      show(<Markdown content={text} animation={null} />);
+      for (const chunk of randomChunks(text, 5, 9)) { sofar += chunk; show(<Core content={sofar} />); }
+      show(<Core content={text} animation={null} />);
       expect(clean(el.innerHTML)).toBe(clean(renderToString(<ReactMarkdown remarkPlugins={[remarkGfm]}>{text}</ReactMarkdown>)));
     });
   it("adds each word once, and keeps the elements of the words before it", () => {
@@ -152,6 +153,15 @@ describe("plugins", () => {
     expect((el.querySelector(".token.keyword") as HTMLElement).style.color).toBe("red");
     show(<Markdown content={"```js\nconst a = 'x'\n```"} plugins={[code]} codeStyle={{ hljs: { background: "black" }, "hljs-keyword": { color: "blue" } }} />);
     expect((el.querySelector(".token.keyword") as HTMLElement).style.color).toBe("blue"); expect((el.querySelector(".ft-code") as HTMLElement).style.background).toBe("black");
+  });
+  it("highlights code without a plugin, from the first render and on the server, also next to math", () => {
+    const js = "```js\nconst a"; const word = '<span class="token keyword">const</span>';
+    expect(renderToString(<Markdown content={js} />)).toContain(word);
+    show(<Markdown content={js} />); expect(el.innerHTML).toContain(word);
+    show(<Markdown key={2} content={js} plugins={[math]} />); expect(el.innerHTML).toContain(word);
+    show(<Markdown key={3} content={js} plugins={[code]} />); expect(el.innerHTML).toContain(word);
+    show(<Core content={js} />); expect(el.querySelector(".token")).toBeNull(); expect(el.textContent).toContain("const a");
+    show(<Core key={2} content={js} plugins={[code]} />); expect(el.innerHTML).toContain(word);
   });
   it("knows the languages of the web", () => {
     for (const l of ["js", "jsx", "ts", "tsx", "css", "html", "json", "bash", "python", "sql", "yaml", "markdown", "diff"]) {

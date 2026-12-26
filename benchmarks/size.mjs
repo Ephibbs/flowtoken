@@ -6,8 +6,8 @@ const cases = {
   "streamdown": 'export { Streamdown } from "streamdown"',
   "react-markdown + gfm": 'export { default } from "react-markdown"; export { default as g } from "remark-gfm"',
   "flowtoken 2": 'export { AnimatedMarkdown } from "../dist/index.js"',
-  "flowtoken 2 + code": 'export { AnimatedMarkdown } from "../dist/index.js"; export { code } from "../dist/code.js"',
-  "flowtoken 2 + code + math": 'export { AnimatedMarkdown } from "../dist/index.js"; export { code } from "../dist/code.js"; export { math } from "../dist/math.js"',
+  "flowtoken 2 core": 'export { AnimatedMarkdown } from "../dist/core.js"',
+  "flowtoken 2 + math": 'export { AnimatedMarkdown } from "../dist/index.js"; export { math } from "../dist/math.js"',
 };
 const out = {};
 for (const [name, contents] of Object.entries(cases)) {

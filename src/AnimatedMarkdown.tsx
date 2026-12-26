@@ -20,7 +20,7 @@ export interface AnimatedMarkdownProps {
   animationTimingFunction?: string;
   /** Components for tags that the model writes, such as `{ chart: Chart }` for `<chart id="1" />`. */
   customComponents?: Record<string, CustomComponent>;
-  /** `code` from `flowtoken/code`, `math` from `flowtoken/math`. */
+  /** `math` from `flowtoken/math`. With `flowtoken/core`, also `code` from `flowtoken/code`. */
   plugins?: FlowTokenPlugin[];
   /** A Prism or highlight.js theme object. The CSS variables in `styles.css` are the simpler way. */
   codeStyle?: Record<string, any> | null;
